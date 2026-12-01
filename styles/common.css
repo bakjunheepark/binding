@@ -361,7 +361,8 @@ article::after {
    Mobile: gets 1 part at a time. Web: + 1, quote 2. */
 
 .quote-row {
-	display: flex;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 2fr);
 	column-gap: var(--line);
 }
 
@@ -373,8 +374,7 @@ article::after {
 }
 
 .quote-row .pull-quote {
-	flex-grow: 3;
-	flex-basis: 0;
+	grid-column-end: span 2;
 }
 
 /* plus symbol*/
@@ -462,7 +462,7 @@ article::after {
 	}
 
 	article::after {
-		min-block-size: 8rem;
+		min-block-size: 6rem;
 	}
 
 	.section-heading {
@@ -487,7 +487,7 @@ article::after {
 	}
 
 	.statement {
-		padding: 2.3rem 3.8rem 2.3rem 5rem;
+		padding: 2rem 2rem;
 		font-size: 2rem;
 	}
 

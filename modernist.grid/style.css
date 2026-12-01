@@ -112,6 +112,9 @@
 	color: var(--mute);
 }
 
+.footer-credit br {
+	display: none;
+}
 
 /* =========================================
    Web

@@ -12,6 +12,7 @@
 .statement {
 	background-color: var(--white);
 	color: var(--red);
+	font-family: var(--font-tb);
 }
 
 

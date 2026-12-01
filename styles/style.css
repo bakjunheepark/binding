@@ -337,6 +337,10 @@ body > footer {
 		min-block-size: auto;
 	}
 
+	.footer-credit br {
+		display: none;
+	}
+
 	.footer-credit {
 		display: flex;
 		justify-content: center;
