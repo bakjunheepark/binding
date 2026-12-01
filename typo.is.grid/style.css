@@ -1,284 +1,250 @@
 /* =========================================
-   Typography is a Grid
+   Css for 'Typography is a Grid'
    ========================================= */
 
-:root {
-	--space: 1.3rem;
-	--line: 0.06rem solid var(--ink);
-}
 
-/* ---------- Page ---------- */
-
-body {
-	max-inline-size: 40rem;
-	margin-inline: auto;
-	padding: var(--space) var(--space) 0;
-	font-family: 'Satoshi-Regular', sans-serif;
-	line-height: 1.5;
-}
-
-a {
-	color: inherit;
-	text-decoration: none;
-}
-
-/* ---------- Header: "Binding" + 01 02 03 ---------- */
-
-.site-header {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-}
-
-.site-header > a {
-	font-family: 'Satoshi-Medium', sans-serif;
-	font-size: 0.7rem;
-}
-
-nav ol {
-	display: flex;
-	gap: 1rem;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-nav a {
+/* red + signs */
+.plus {
 	color: var(--red);
-	font-family: 'Satoshi-Bold', sans-serif;
-	font-size: 0.8rem;
 }
 
-nav a:hover,
-.site-header > a:hover {
-	color: var(--ink);
+/* statements are red on white (common.css makes them white on ink) */
+.statement {
+	background-color: var(--white);
+	color: var(--red);
 }
+
 
 /* ---------- Title ---------- */
 
 .article-header {
-	display: block;
-	margin-block: 3rem 5rem;
-}
-
-/* each line of the title sits on its own black block */
-h1 {
-	margin-block-end: 1.8rem;
-	font-family: 'Satoshi-Bold', sans-serif;
-	font-size: clamp(3rem, 13vw, 5.5rem);
-	line-height: 1;
-}
-
-h1 span {
-	display: block;
-	inline-size: fit-content;
-	padding: 0.1em 0.2em;
-	background: var(--ink);
-	color: var(--white);
-}
-
-.article-header p {
-	font-family: 'Satoshi-Medium', sans-serif;
-	font-size: 1rem;
-	line-height: 1.5;
-}
-
-.article-header a:hover {
-	color: var(--red);
-}
-
-/* ---------- Boxes ---------- */
-
-article > * + * {
-	margin-block-start: var(--space);
-}
-
-.box,
-.box-narrow,
-.box-indent {
-	border: var(--line);
-}
-
-.box-narrow {
-	inline-size: 90%;
-}
-
-.box-indent {
-	margin-inline-start: 6%;
-}
-
-.box-body {
-	display: flex;
-	flex-direction: column;
-	gap: 0.6rem;
-	padding: 1rem 1rem 1.5rem;
-}
-
-.box-body h2 {
-	font-family: 'Satoshi-Bold', sans-serif;
-	font-size: 1.5rem;
-	line-height: 1.2;
-}
-
-.box-body p {
-	font-size: 0.9rem;
-	line-height: 1.5;
-}
-
-.box-body a {
-	text-decoration: underline;
-}
-
-.box-body a:hover {
-	color: var(--red);
-}
-
-/* ---------- Red squares (pull quotes) ---------- */
-
-.redsquare-right,
-.redsquare-left {
-	display: flex;
-	align-items: center;
-}
-
-.redsquare-right {
-	justify-content: flex-end;
-}
-
-.redsquare-right blockquote,
-.redsquare-left blockquote {
-	inline-size: 75%;
-	padding: var(--space);
-	background: var(--red);
-	color: var(--white);
-	font-family: 'Satoshi-Bold', sans-serif;
-	font-size: 1.4rem;
-	line-height: 1.2;
-}
-
-blockquote p::before { content: open-quote; }
-blockquote p::after  { content: close-quote; }
-
-/* "+" next to a red square */
-.plus {
-	flex: 1;
-	text-align: center;
-	font-family: 'Satoshi-Bold', sans-serif;
-	font-size: 6rem;
-	line-height: 1;
-}
-
-/* the first red square is narrower and taller, beside its "+" */
-.plus + blockquote {
-	inline-size: 56%;
-	min-block-size: 12.5rem;
-}
-
-/* ---------- Footer: 2 × 2 title block ---------- */
-
-.footer-block {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
-	margin: 2.5rem calc(-1 * var(--space)) 0;
-	border-block-start: var(--line);
+	gap: var(--line);
+	grid-template-areas:
+		"title"
+		"byline"
+		"original";
 }
 
-.footer-block p {
+.sorts {
+	grid-area: title;
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr)); /* let columns shrink */
+	gap: 0.3rem;
+	margin: 0;
+	padding-block: 1.2rem;
+	background-color: var(--white);
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: 18.4vw;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+/* one sort = one letter on a black block */
+.sorts span {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	min-block-size: 4.9rem;
-	padding-inline: 1.5rem;
-	border-block-end: var(--line);
-	font-family: 'Satoshi-Medium', sans-serif;
-	font-size: 1rem;
-	line-height: 1.3;
-	text-align: center;
-}
-
-.footer-block p:nth-child(odd) {
-	border-inline-end: var(--line);
-}
-
-.footer-block p:first-child {
-	background: var(--ink);
+	aspect-ratio: 75 / 85;
+	background-color: var(--ink);
 	color: var(--white);
 }
 
-.footer-block a {
-	color: var(--red);
-}
-
-.footer-block a:hover {
+/* "is" and "a" are open sorts: white with a line */
+.sorts .open {
+	border: var(--line) solid var(--ink);
+	background-color: var(--white);
 	color: var(--ink);
 }
 
+/* the spaces between words become + signs */
+.sorts .space {
+	background-color: transparent;
+	color: var(--ink);
+	font-family: var(--font-text);
+	font-weight: 800;
+	font-size: 1.3em;
+}
+
+.sorts .space::before {
+	content: "+";
+}
+
+/* the 6 outlined squares only show on web */
+.hero-squares {
+	display: none;
+}
+
+.byline {
+	grid-area: byline;
+	margin: 0;
+	padding: 1.5rem var(--pad);
+	background-color: var(--white);
+	font-weight: 500;
+	font-size: 1rem;
+	line-height: 1.2;
+}
+
+.original {
+	grid-area: original;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	min-block-size: 4.3rem;
+	padding-inline: var(--pad);
+	background-color: var(--paper);
+	font-weight: 700;
+	font-size: 1rem;
+	text-transform: uppercase;
+}
+
+.original span {
+	font-size: 1.5rem;
+}
+
+.original:hover {
+	color: var(--red);
+}
+
+
+/* ---------- Quotes in ink here ---------- */
+
+.pull-quote {
+	background-color: var(--ink);
+}
+
+
+/* ---------- illustration: a row of empty squares ---------- */
+
+.modules {
+	display: flex;
+	justify-content: space-between;
+	padding: 1.3rem;
+	background-color: var(--white);
+}
+
+.modules span {
+	inline-size: 3rem;
+	aspect-ratio: 1;
+	border: var(--line) solid var(--ink);
+}
+
+/* 6 squares on mobile, 9 on web */
+.modules span:nth-child(n + 7) {
+	display: none;
+}
+
+
+/* ---------- Footer ---------- */
+
+.footer-credit {
+	background-color: var(--white);
+}
 
 /* =========================================
-   Web: the mobile layout, stretched slightly.
-   Content sits in a 48rem column; the footer
-   runs edge to edge in one row of four.
+   Web
    ========================================= */
 
-@media (width >= 48rem) {
+@media (width > 768px) {
 
-	/* the column moves from body to header + main,
-	   so the footer is free to fill the whole page */
-	body {
-		max-inline-size: none;
-		padding: var(--space) 0 0;
-	}
-
-	body > header,
-	body > main {
-		max-inline-size: 48rem;
-		margin-inline: auto;
-		padding-inline: var(--space);
-	}
-
-	.site-header > a { font-size: 0.8rem; }
-	nav a           { font-size: 0.9rem; }
+	/* ---------- Title ---------- */
 
 	.article-header {
-		margin-block: 4rem 5rem;
+		grid-template-columns: 7fr 5fr;
+		grid-template-areas:
+			"title   title"
+			"squares byline"
+			"squares original";
 	}
 
-	.article-header p {
+	.sorts {
+		grid-template-columns: repeat(10, minmax(0, 1fr));
+		gap: 0.5rem 0.3rem;
+		align-content: center;
+		min-block-size: 31rem;
+		padding-block: 0;
+		font-size: min(7.4vw, 6.7rem);
+	}
+
+	.sorts span {
+		aspect-ratio: 139 / 127;
+	}
+
+	.hero-squares {
+		grid-area: squares;
+		display: flex;
+		align-items: center;
+		column-gap: min(1.9rem, 2.1vw);
+		padding-inline: 2.9rem;
+		background-color: var(--ink);
+	}
+
+	.hero-squares span {
+		inline-size: min(6.2rem, 6.9vw);
+		aspect-ratio: 1;
+		border: var(--line) solid var(--white);
+	}
+
+	.byline {
+		padding: 1.8rem var(--pad);
+		font-size: 1.3rem;
+	}
+
+	.original {
+		min-block-size: 5.3rem;
+		padding-inline: 2.4rem;
 		font-size: 1.1rem;
 	}
 
-	.box-body {
-		padding: 1.3rem 1.3rem 1.8rem;
+	.original span {
+		font-size: 1.8rem;
 	}
 
-	.box-body h2 { font-size: 1.8rem; }
 
-	.box-body p {
-		font-size: 1rem;
-		line-height: 1.6;
+	/* ---------- Text rows: [ side ] [ text ] [ notes ] ---------- */
+
+	.text-row {
+		display: grid;
+		grid-template-columns: 1fr 3fr 2fr;
+		column-gap: var(--line);
 	}
 
-	.redsquare-right blockquote,
-	.redsquare-left blockquote {
-		font-size: 1.6rem;
-		padding: 1.5rem;
+	/* empty white side and notes columns */
+	.text-row::before,
+	.text-row::after {
+		content: "";
+		background-color: var(--white);
 	}
 
-	.plus + blockquote {
-		min-block-size: 15rem;
+
+	/* ---------- Statement rows: [ statement ] [ empty ] ---------- */
+
+	.statement-row {
+		display: grid;
+		grid-template-columns: 4fr 2fr;
+		column-gap: var(--line);
 	}
 
-	/* footer: one line, full width */
-	.footer-block {
-		grid-template-columns: repeat(4, 1fr);
-		margin: 3rem 0 0;
+	.statement-row::after {
+		content: "";
+		background-color: var(--white);
 	}
 
-	.footer-block p {
-		border-inline-end: var(--line);
+
+	/* ---------- Modules: 9 squares ---------- */
+
+	.modules {
+		justify-content: center;
+		column-gap: min(1.9rem, 2vw);
+		padding: 2rem;
 	}
 
-	.footer-block p:last-child {
-		border-inline-end: none;
+	.modules span {
+		inline-size: min(7.3rem, 8vw);
+	}
+
+	.modules span:nth-child(n + 7) {
+		display: block;
 	}
 }

@@ -1,252 +1,147 @@
 /* =========================================
-   The Modernist Grid
+   CSS for 'The Modernist Grid'
    ========================================= */
 
-:root {
-	--space: 1.3rem;
-	--line: 0.06rem solid var(--ink);
-}
-
-/* ---------- Page ---------- */
-
-body {
-	max-inline-size: 40rem;
-	margin-inline: auto;
-	padding: var(--space) var(--space) 0;
-	font-family: 'Satoshi-Regular', sans-serif;
-	line-height: 1.5;
-}
-
-a {
-	text-decoration: none;
-}
-
-/* ---------- Header: "Binding" + 01 02 03 ---------- */
-
-.site-header {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-}
-
-.site-header > a {
-	font-family: 'Satoshi-Medium', sans-serif;
-	font-size: 0.7rem;
-}
-
-nav ol {
-	display: flex;
-	gap: 1rem;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-nav a {
-	color: var(--red);
-	font-family: 'Satoshi-Bold', sans-serif;
-	font-size: 0.8rem;
-}
-
-nav a:hover,
-.site-header > a:hover {
-	color: var(--ink);
-}
 
 /* ---------- Title ---------- */
 
 .article-header {
-	display: block;
-	margin-block: 3rem 5rem;
+	display: grid;
+	gap: var(--line);
+	grid-template-areas:
+		"title"
+		"modules"
+		"byline"
+		"original";
 }
 
-h1 {
-	margin-block-end: 1.8rem;
-	font-family: 'Satoshi-Bold', sans-serif;
-	font-size: clamp(3.5rem, 12vw, 5.5rem);
-	line-height: 1;
-}
-
-.article-header p {
-	font-family: 'Satoshi-Medium', sans-serif;
-	font-size: 1rem;
-	line-height: 1.5;
-}
-
-.article-header a:hover {
-	color: var(--red);
-}
-
-/* ---------- Boxes ---------- */
-
-article > * + * {
-	margin-block-start: var(--space);
-}
-
-.box,
-.box-narrow,
-.box-indent {
-	border: var(--line);
-}
-
-.box-narrow {
-	inline-size: 90%;
-}
-
-.box-indent {
-	margin-inline-start: 6%;
-}
-
-.box-body {
+.article-header h1 {
+	grid-area: title;
 	display: flex;
 	flex-direction: column;
-	gap: 0.6rem;
-	padding: 1rem 1rem 1.5rem;
-}
-
-.box-body h2 {
-	font-family: 'Satoshi-Bold', sans-serif;
-	font-size: 1.5rem;
-	line-height: 1.2;
-}
-
-.box-body p {
-	font-size: 0.9rem;
-	line-height: 1.5;
-}
-
-.box-body a {
-	text-decoration: underline;
-}
-
-.box-body a:hover {
-	color: var(--red);
-}
-
-/* ---------- Red squares (pull quotes) ---------- */
-
-.redsquare-right,
-.redsquare-left {
-	display: flex;
-	align-items: center;
-}
-
-.redsquare-right {
-	justify-content: flex-end;
-}
-
-.redsquare-right blockquote,
-.redsquare-left blockquote {
-	inline-size: 75%;
-	padding: var(--space);
-	background: var(--red);
-	color: var(--white);
-	font-family: 'Satoshi-Bold', sans-serif;
-	font-size: 1.4rem;
-	line-height: 1.2;
-}
-
-blockquote p::before { content: open-quote; }
-blockquote p::after  { content: close-quote; }
-
-/* "+" next to a red square */
-.plus {
-	flex: 1;
-	text-align: center;
-	font-family: 'Satoshi-Bold', sans-serif;
-	font-size: 6rem;
+	margin: 0;
+	padding: 1.8rem var(--pad);
+	background-color: var(--white);
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: min(21vw, 9rem);
 	line-height: 1;
+	text-transform: uppercase;
 }
 
-/* the first red square is narrower and taller, beside its "+" */
-.plus + blockquote {
-	inline-size: 56%;
-	min-block-size: 12.5rem;
-}
-
-/* ---------- Decorative grid studies (around Bayer's Square) ---------- */
-
-.figure div {
-	border: 0.06rem solid var(--red);
-}
-
-.figure .solid  { background: var(--ink); }
-.figure .filled { background: var(--red); }
-
-/* black block + a square inside a square */
-.figure-square {
-	display: flex;
-	gap: 8%;
-	block-size: 9.8rem;
-	margin-block-start: 2.3rem;
-	padding-inline-start: 0.4rem;
-}
-
-.figure-square .solid {
-	inline-size: 34%;
-}
-
-.figure-square .outline {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	inline-size: 40%;
-}
-
-.figure-square .outline .outline {
-	inline-size: 50%;
-	block-size: 50%;
-}
-
-/* one module, then a long module and a red one */
-.figure-modules {
+/* paper, red, ink, paper: 1 row on mobile, 2 × 2 on web */
+.hero-modules {
+	grid-area: modules;
 	display: grid;
-	grid-template-columns: 27% 1fr 27%;
-	grid-auto-rows: 4.8rem;
-	gap: 1.1rem;
+	gap: var(--line);
+	grid-template-columns: repeat(4, 1fr);
 }
 
-.figure-modules .solid { grid-column: 1; }
-.figure-modules .wide  { grid-column: 1 / 3; }
-.figure-modules .filled { grid-column: 3; }
-
-/* ---------- Footer: 2 × 2 title block ---------- */
-
-.footer-block {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	margin: 2.5rem calc(-1 * var(--space)) 0;
-	border-block-start: var(--line);
+.hero-modules span {
+	aspect-ratio: 1;
+	background-color: var(--paper);
 }
 
-.footer-block p {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	min-block-size: 4.9rem;
-	padding-inline: 1.5rem;
-	border-block-end: var(--line);
-	font-family: 'Satoshi-Medium', sans-serif;
+.hero-modules span:nth-child(2) { background-color: var(--red); }
+.hero-modules span:nth-child(3) { background-color: var(--ink); }
+
+.byline {
+	grid-area: byline;
+	margin: 0;
+	padding: 1.5rem var(--pad);
+	background-color: var(--paper);
+	font-weight: 500;
 	font-size: 1rem;
-	line-height: 1.3;
-	text-align: center;
+	line-height: 1.2;
 }
 
-.footer-block p:nth-child(odd) {
-	border-inline-end: var(--line);
+.original {
+	grid-area: original;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	min-block-size: 4.3rem;
+	padding-inline: var(--pad);
+	background-color: var(--paper);
+	font-weight: 700;
+	font-size: 1rem;
+	text-transform: uppercase;
 }
 
-.footer-block p:first-child {
-	background: var(--ink);
-	color: var(--white);
+.original span {
+	font-size: 1.5rem;
 }
 
-.footer-block a {
+.original:hover {
 	color: var(--red);
 }
 
-.footer-block a:hover {
-	color: var(--ink);
+
+/* ---------- Diagrams ----------
+   Small grid studies drawn with grid + coloured spans.
+   Paper is the default grid; */
+
+.figure-row {
+	background-color: var(--white);
+}
+
+.diagram {
+	padding: 1.3rem;
+}
+
+.diagram span {
+	background-color: var(--paper);
+}
+
+.diagram .ink { background-color: var(--ink); }
+.diagram .red { background-color: var(--red); }
+
+.diagram .wide { grid-column: span 2; }
+.diagram .tall { grid-row: span 2; }
+
+.diagram .big {
+	grid-column: span 2;
+	grid-row: span 2;
+}
+
+/* tatami: 2 × 2 (web only), 4 × 4 */
+.tatami .two {
+	display: none;
+}
+
+.tatami span {
+	aspect-ratio: 1;
+}
+
+/* Bayer's square */
+.bayer {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2.5rem 1rem;
+}
+
+/* each set is a split 2 × 2 */
+.bayer div {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	grid-template-rows: repeat(2, 1fr);
+	gap: 0.3rem;
+	aspect-ratio: 1;
+}
+
+/* bill: 3 × 3 with a wide and a tall one */
+.bill {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	grid-auto-rows: 4.3rem;
+	gap: 0.5rem;
+}
+
+
+/* ---------- Footer ---------- */
+
+.footer-credit {
+	color: var(--mute);
 }
 
 
@@ -254,66 +149,189 @@ blockquote p::after  { content: close-quote; }
    Web
    ========================================= */
 
-@media (width >= 500px) {
+@media (width > 768px) {
 
-	body {
-		max-inline-size: none;
-		padding: var(--space) 0 0;
-	}
-
-	body > header,
-	body > main {
-		max-inline-size: 48rem;
-		margin-inline: auto;
-		padding-inline: var(--space);
-	}
-
-	.site-header > a { font-size: 0.8rem; }
-	nav a           { font-size: 0.9rem; }
+	/* ---------- Title left, squares and info right ---------- */
 
 	.article-header {
-		margin-block: 4rem 5rem;
+		grid-template-columns: 7fr 5fr;
+		grid-template-areas:
+			"title modules"
+			"title byline"
+			"title original";
 	}
 
-	.article-header p {
+	.article-header h1 {
+		padding: 6.4rem 2.5rem 2rem;
+		font-size: clamp(6rem, 12.2vw, 11rem);
+	}
+
+	.hero-modules {
+		grid-template-columns: repeat(2, 1fr);
+		grid-auto-rows: 15.5rem;
+	}
+
+	.hero-modules span {
+		aspect-ratio: auto;
+	}
+
+	.hero-modules span:nth-child(4) {
+		outline: none;
+	}
+
+	.byline {
+		padding: 2rem;
+		font-size: 1.3rem;
+	}
+
+	.original {
+		min-block-size: 5.3rem;
+		padding-inline: 2.4rem;
 		font-size: 1.1rem;
 	}
 
-	.box-body {
-		padding: 1.3rem 1.3rem 1.8rem;
+	.original span {
+		font-size: 1.8rem;
 	}
 
-	.box-body h2 { font-size: 1.8rem; }
 
-	.box-body p {
-		font-size: 1rem;
-		line-height: 1.6;
+	/* ---------- Sections ---------- */
+
+	article > section {
+		row-gap: 0;
 	}
 
-	.redsquare-right blockquote,
-	.redsquare-left blockquote {
-		font-size: 1.6rem;
-		padding: 1.5rem;
+	.section-heading,
+	.quote-row {
+		margin-block-end: var(--line);
 	}
 
-	.plus + blockquote {
-		min-block-size: 15rem;
+	.quote-row {
+		margin-block-start: var(--line);
 	}
 
-	.figure-square  { block-size: 12rem; }
-	.figure-modules { grid-auto-rows: 5.8rem; }
-
-	/* footer: one line, full width */
-	.footer-block {
-		grid-template-columns: repeat(4, 1fr);
-		margin: 3rem 0 0;
+	/* rows put 1px lines between their boxes */
+	.text-row,
+	.statement-row,
+	.figure-row {
+		column-gap: var(--line);
 	}
 
-	.footer-block p {
-		border-inline-end: var(--line);
+
+	/* ---------- Text rows: [ side ] [ text ] [ notes ] ---------- */
+
+	.text-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 2fr);
 	}
 
-	.footer-block p:last-child {
-		border-inline-end: none;
+	.text-row::before,
+	.text-row::after,
+	.statement-row::before,
+	.statement-row::after,
+	.figure-row::before {
+		content: "";
+		background-color: var(--paper);
+	}
+
+	/* ---------- Statement rows ----------
+	   default: [ statement --------- ] [ notes ]
+	   .inset:  [ side ] [ statement ------------ ]
+	   .narrow: [ side ] [ statement ] [ notes ]
+	*/
+
+	.statement-row {
+		display: grid;
+		grid-template-columns: 4fr 2fr;
+	}
+
+	/* default has no side box */
+	.statement-row::before {
+		content: none;
+	}
+
+	.statement-row.inset {
+		grid-template-columns: 1fr 5fr;
+	}
+
+	.statement-row.inset::before {
+		content: "";
+	}
+
+	.statement-row.inset::after {
+		content: none;
+	}
+
+	.statement-row.inset .statement {
+		padding: 2.9rem 18.5rem 2.9rem 2.6rem;
+	}
+
+	.statement-row.narrow {
+		grid-template-columns: 1fr 3fr 2fr;
+	}
+
+	.statement-row.narrow::before {
+		content: "";
+	}
+
+	.statement-row.narrow .statement {
+		padding: 1.8rem 2rem 1.8rem 3rem;
+	}
+
+
+	/* ---------- Figure rows: [ side ] [ diagram ] ---------- */
+
+	.figure-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 5fr);
+		background-color: transparent;
+	}
+
+	/* the line above the diagram (not above the side) */
+	.diagram {
+		margin-block-start: var(--line);
+		padding: 1.8rem;
+		background-color: var(--white);
+	}
+
+	.tatami {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 3.2rem;
+		padding: 2.6rem 3.2rem;
+	}
+
+	.tatami .two, {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 0.6rem 0.8rem;
+	}
+
+	.tatami span {
+		aspect-ratio: 254 / 225;
+	}
+
+	/* bayer 5 grid */
+	.bayer {
+		grid-template-columns: repeat(5, minmax(0, 11.6rem));
+		column-gap: 1.5rem;
+	}
+
+	.bayer div {
+		gap: 0.4rem;
+	}
+
+	/* bill */
+	.bill {
+		grid-auto-rows: 8.3rem;
+		gap: 0.9rem 1.1rem;
+		padding: 2.5rem 3rem;
+	}
+
+
+	/* ---------- Footer ---------- */
+
+	.footer-credit {
+		color: var(--ink);
 	}
 }

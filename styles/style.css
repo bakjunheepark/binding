@@ -1,313 +1,340 @@
 /* =========================================
-   style.css - Landing page only
+   style.css - Landing page
    ========================================= */
 
-body {
-	max-inline-size: 80rem;
-	margin-inline: auto;
-	padding: 4rem 1.5rem;
-}
 
-header {
-	margin-block-end: 3rem;
-	font-family: 'Satoshi-Medium', sans-serif;
-	font-size: 0.9rem;
-}
-
-header p { margin: 0; }
+/* ---------- Title ---------- */
 
 h1 {
-	margin: 0 0 3rem;
-	font-family: 'Satoshi-Bold', sans-serif;
-	font-size: clamp(3rem, 9vw, 7.5rem);
-	line-height: 1;
-}
-
-h1 span {
-	display: block;
-}
-
-
-/* ---------- everything stacks ---------- */
-
-main {
-	display: grid;
-	gap: var(--space);
-	grid-template-areas:
-		"about"
-		"essays"
-		"list";
-}
-
-.about       { grid-area: about; }
-main > aside { grid-area: essays; }
-main > nav   { grid-area: list; }
-
-nav ol {
-	display: grid;
-	gap: var(--space);
-	margin: 0;
-	padding: 0;
-	grid-template-areas:
-		"one"
-		"two"
-		"three";
-}
-
-nav li {
-	list-style: none;
-}
-
-/* Place each card */
-nav li:nth-child(3) { grid-area: one; }   /* Type */
-nav li:nth-child(1) { grid-area: two; }   /* Modernist */
-nav li:nth-child(2) { grid-area: three; } /* Unbuild */
-
-
-/* ---------- Plus signs ---------- */
-
-.plus {
-	font-family: 'Satoshi-Bold', sans-serif;
-	font-size: 3rem;
-	line-height: 1;
-}
-
-
-/* ----------  About: Intro / Colophon (details + summary) ---------- */
-
-.about {
 	display: flex;
-	align-items: center;
-	gap: 2.5rem;
-	min-block-size: 10rem;
-	padding: var(--space) 2.8rem;
+	flex-direction: column;
+	justify-content: center;
+	min-block-size: 38rem;
+	margin: 0;
+	padding-inline: var(--pad);
+	background-color: var(--paper);
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: clamp(4rem, 25vw, 6.3rem);
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+/* gif unbuilt */
+
+.unbuilt {
+	block-size: 0.9em;
+}
+
+
+/* ---------- Intro + Colophon ---------- */
+
+.intro,
+.colophon {
+	display: flex;
+	flex-direction: column;
+	row-gap: 0.9rem;
+	padding: 1.5rem var(--pad) 1.8rem;
 	background-color: var(--card-2);
-	color: var(--ink);
 }
 
-.about-menu {
-	display: flex;
-	flex-direction: column;
-	gap: 1.5rem;
-}
-
-/* hide the default triangle */
-.about summary {
-	display: block;
-	list-style: none;
-}
-
-.about-label {
-	font-family: 'Satoshi-Bold', sans-serif;
-	font-size: 2.5rem;
-	line-height: 1;
-	transition: color 0.2s ease;
-}
-
-.about summary:hover .about-label {
-	color: var(--red);
-}
-
-.about-text {
-	display: none;
-	font-size: 1.3rem;
-}
-
-/* one is open: show its text, hide everything else */
-.about:has(details[open]) {
-	padding-inline: 2.1rem;
-}
-
-.about:has(details[open]) .plus,
-.about:has(details[open]) details:not([open]),
-.about details[open] .about-label {
-	display: none;
-}
-
-.about details[open] .about-text {
-	display: block;
-}
-
-
-/* ---------- Three essays block ---------- */
-
-main > aside {
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	min-block-size: 8rem;
+.intro h2,
+.colophon h2 {
 	margin: 0;
-	padding: var(--space);
-	background-color: var(--card-3);
-	color: var(--white);
-	font-family: 'Satoshi-Bold', sans-serif;
-	font-size: 1.3rem;
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: 2.3rem;
 	line-height: 1.2;
+	text-transform: uppercase;
 }
 
-main > aside p { margin: 0; }
-
-main > aside p:last-child {
-	align-self: flex-end;
+.intro p,
+.colophon p {
+	margin: 0;
+	font-family: 'Inter', sans-serif;
+	font-size: 1.1rem;
+	line-height: 1.5;
 }
 
 
 /* ---------- 3 Readings ---------- */
 
-nav a {
+main > nav ol {
+	display: grid;
+	gap: var(--line);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* each list item is a small grid */
+main > nav li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--line);
+}
+
+/* cards 01 and 02 carry a + box:
+   on mobile it stacks & on web it sits together */
+
+main > nav li:nth-child(1)::after,
+main > nav li:nth-child(2)::after {
+	content: "";
+	min-block-size: 7.5rem;
+	background-color: var(--paper);
+	background-image: url("../images/plus.svg");
+	background-size: 3.5rem;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+/* the red card */
+main > nav a {
 	display: flex;
 	flex-direction: column;
-	min-block-size: 13rem;
-	block-size: 100%;
+	row-gap: 2rem;
+	padding: 1.5rem;
 	background-color: var(--red);
 	color: var(--white);
 }
 
+/* number + year */
 .grid {
 	display: flex;
 	justify-content: space-between;
-	padding: 0.8rem 1rem;
-	font-family: 'Satoshi-Medium', sans-serif;
-	font-size: 0.8rem;
-}
-
-/* Index numbers */
-
-nav li:nth-child(3) .grid::before { content: "01"; }
-nav li:nth-child(1) .grid::before { content: "02"; }
-nav li:nth-child(2) .grid::before { content: "03"; }
-
-.grid span {
-	opacity: 0.7;
-}
-
-.grid-body {
-	flex: 1;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-end;
-	padding: 1rem;
+	margin: 0;
+	font-weight: 700;
+	font-size: 1.3rem;
+	line-height: 1;
 }
 
 .grid-body h2 {
-	margin: 0 0 1.5rem;
-	font-family: 'Satoshi-Bold', sans-serif;
+	margin: 0 0 1rem;
+	font-family: var(--font-display);
+	font-weight: 400;
 	font-size: 2.5rem;
 	line-height: 1.1;
+	text-transform: uppercase;
 }
 
 .grid-body p {
 	margin: 0;
-	font-family: 'Satoshi-Medium', sans-serif;
+	font-weight: 500;
+	font-size: 1.1rem;
 }
 
 
-/* ---------- Footer ---------- */
+/* ----------grid illustrations ---------- */
 
-footer {
-	display: grid;
-	gap: var(--space);
-	margin-block-start: 4.5rem;
-	font-family: 'Satoshi-Medium', sans-serif;
-	font-size: 0.8rem;
-}
-
-.footer-namecourse,
-.footer-yeartop {
-	display: flex;
-}
-
-.footer-box {
-	flex: 1;
-	min-block-size: 3rem;
-	padding: 0.8rem 1rem;
+/* typography is a grid: four squares in a row */
+.squares {
 	display: flex;
 	justify-content: center;
-	align-items: center;
-	text-align: center;
-	background-color: var(--white);
+	column-gap: 0.9rem;
 }
 
-.footer-namecourse .footer-box:first-child {
-	background-color: var(--red);
-	color: var(--white);
-}
-
-.footer-yeartop .footer-box:last-child {
+.squares span {
+	inline-size: min(3.5rem, 20%); /* 3.5rem or smaller if the card is narrow */
+	aspect-ratio: 1;
 	background-color: var(--ink);
-	color: var(--white);
 }
 
-.footer-box p {
-	margin: 0;
+/* unbuilding 2 */
+.squares .window {
+	border: 1rem solid var(--ink);
+	background-color: var(--red);
 }
 
-.footer-box a {
-	color: inherit;
-	font-family: 'Satoshi-Black', sans-serif;
-	font-size: 1rem;
+/* unbuilding 3 */
+.squares .outline {
+	border: 2px solid var(--paper);
+	background-color: transparent;
+}
+
+/* unbuilding 4 */
+.squares .dashed {
+	border-style: dashed;
+}
+
+/* the modernist grid (4 squares make 1 square) */
+.quarters {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	inline-size: 7.6rem;
+	margin-inline: auto; /* centred in the card */
+}
+
+.quarters span {
+	aspect-ratio: 1;
+	border: 1.5px solid var(--ink);
+	background-color: var(--paper);
+}
+
+.quarters span:nth-child(2) { background-color: var(--red); }
+.quarters span:nth-child(3) { background-color: var(--ink); }
+
+
+/* ---------- Footer: landing extras ---------- */
+
+/* landing, mobile: credit on top */
+body > footer {
+	grid-template-areas:
+		"credit credit"
+		"logo   top";
+}
+
+.footer-credit {
+	padding-inline-end: 4rem; /* room for the year */
+	text-transform: uppercase;
+}
+
+.footer-year {
+	grid-area: credit;
+	justify-self: end;
+	align-self: end;
+	padding: 1.1rem var(--pad);
+	font-size: 0.8rem;
+	line-height: 1.5;
 }
 
 
-/* ---------- web: the grid ----------
+/* =========================================
+   Web
 
-   [ about ] [       ] [ essays ]
-   [       ] [  01   ] [   +    ]
-   [  02   ] [   +   ] [  03    ]
+   [ intro ] [    ] [ colophon -------- ]
+   [       ] [ 01        ] [ +          ]
+   [ 02         ] [ +    ] [ 03         ]
+   [ logo ] [ credit ] [ year ] [ top   ]
+   ========================================= */
 
-   Colophon open:
-   [ colophon -------- ] [ essays ]
-*/
+@media (width > 768px) {
 
-@media (width > 500px) {
-	header { margin-block-end: 5rem; }
-	h1 { margin-block-end: 7rem; }
+	h1 {
+		min-block-size: 47rem;
+		padding-inline: 3rem;
+		font-size: clamp(6.3rem, 11.7vw, 10.5rem);
+	}
+
+
+	/* ---------- Top row: intro | empty | colophon ----------
+	   1fr + 0.6fr + 1.4fr = 3fr  */
 
 	main {
-		gap: 0;
-		grid-template-columns: repeat(3, 1fr);
-		grid-template-rows: minmax(10rem, auto) auto;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr) minmax(0, 1.4fr);
 		grid-template-areas:
-			"about .    essays"
-			"list  list list";
+			"intro empty colophon"
+			"nav   nav   nav";
 	}
 
-	main:has(.about-colophon[open]) {
-		grid-template-areas:
-			"about about essays"
-			"list  list  list";
+	.intro     { grid-area: intro; }
+	.colophon  { grid-area: colophon; }
+	main > nav { grid-area: nav; }
+
+	/* the empty paper box */
+
+	main::before {
+		content: "";
+		grid-area: empty;
+		background-color: var(--paper);
 	}
 
-	nav ol {
-		gap: 0;
-		grid-template-columns: repeat(3, 1fr);
-		grid-template-rows: minmax(14rem, auto) minmax(13rem, auto);
-		grid-template-areas:
-			".   one    plus-a"
-			"two plus-b three";
+	.intro,
+	.colophon {
+		min-block-size: 19rem;
+		padding: 1.8rem var(--pad);
 	}
 
-	/* + signs */
+	.intro h2,
+	.colophon h2 {
+		font-size: 2.8rem;
+	}
 
-	nav ol::before,
-	nav ol::after {
-		content: "+";
+	.intro p,
+	.colophon p {
+		margin-block: auto;
+		font-size: 1.3rem;
+	}
+
+
+	/* ---------- Articles (3 columns, 2 rows) ---------- */
+
+	main > nav ol {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-areas:
+			"empty one one"
+			"two   two three";
+	}
+
+	main > nav ol::before {
+		content: "";
+		grid-area: empty;
+		background-color: var(--paper);
+	}
+
+	main > nav li:nth-child(1) { grid-area: one; }
+	main > nav li:nth-child(2) { grid-area: two; }
+	main > nav li:nth-child(3) { grid-area: three; }
+
+	/* [ card ] [ + ] side by side */
+	main > nav li:nth-child(1),
+	main > nav li:nth-child(2) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	main > nav li:nth-child(1)::after,
+	main > nav li:nth-child(2)::after {
+		background-size: 5.4rem;
+	}
+
+	main > nav a {
+		min-block-size: 24rem;
+		padding: 1.8rem var(--pad) 2.5rem;
+	}
+
+	/* the drawing floats in the middle of the card */
+	.squares,
+	.quarters {
+		margin-block: auto;
+	}
+
+	.grid-body h2 {
+		font-size: clamp(2.5rem, 3.5vw, 3.1rem);
+	}
+
+
+	/* ---------- Footer ---------- */
+
+	body > footer {
+		grid-template-columns: 3fr 6.6fr 2.3fr 2.5fr;
+		grid-template-rows: 5.9rem minmax(6.3rem, auto);
+		grid-template-areas:
+			"logo credit year  top";
+		min-block-size: auto;
+	}
+
+	.footer-credit,
+	.footer-year {
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		font-family: 'Satoshi-Bold', sans-serif;
-		font-size: 6rem;
-		line-height: 1;
+		padding: 0 var(--pad);
+		font-size: 1.3rem;
+		line-height: 1.5;
 	}
 
-	nav ol::before { grid-area: plus-a; }
-	nav ol::after  { grid-area: plus-b; }
-
-	footer {
-		gap: 0;
-		grid-template-columns: repeat(3, 1fr);
+	/* on web the year is a box of its own */
+	.footer-year {
+		grid-area: year;
+		justify-self: stretch;
+		align-self: stretch;
+		background-color: var(--paper);
 	}
 
-	.footer-namecourse { grid-column: 1; }
-	.footer-yeartop    { grid-column: 3; }
+	.footer-top {
+		justify-content: center;
+	}
+
+	.footer-top span {
+		display: none;
+	}
 }

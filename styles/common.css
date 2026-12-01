@@ -1,30 +1,421 @@
 /* =========================================
-   common.css
-   Shared by every page!
+   common.css - shared by every page!
    ========================================= */
 
 :root {
-	--space: 1.5rem;
 	--red: #bf0103;
 	--ink: #111111;
-	--mute: #666666;
 	--paper: #f4f1ea;
 	--white: #ffffff;
+	--mute: #666666;
 
 	--card-1: #afafaf; /* 01 type */
 	--card-2: #d1d1d1; /* 02 modernist */
 	--card-3: #737373; /* 03 unbuild */
+
+	--font-display: 'Anton', sans-serif;      /* headlines */
+	--font-text: 'Archivo', sans-serif;       /* text */
+	--font-logo: 'Bebas Neue', sans-serif;    /* BINDING */
+
+	--line: 2px; /* the grid lines */
+
+	--pad: 1.3rem;   /* inside every box */
+	--space: 1.5rem;
+
+	@media (width > 960px) {
+		--pad: 2rem;
+	}
 }
+
 
 *, *::before, *::after { box-sizing: border-box; }
 
-body {
+html {
 	background-color: var(--paper);
+}
+
+/* the black background shows through the gaps and becomes the lines */
+body {
+	display: grid;
+	row-gap: var(--line);
+	max-inline-size: 100rem;
+	margin-inline: auto;
+	padding: 0;
+	border: var(--line) solid var(--ink);
+	background-color: var(--ink);
 	color: var(--ink);
-	font-family: 'Satoshi-Regular', sans-serif;
+	font-family: var(--font-text);
 	line-height: 1.5;
 }
 
 a {
+	color: inherit;
 	text-decoration: none;
+}
+
+/* stacks of boxes: the gaps between them create the lines */
+main,
+article,
+article > section {
+	display: grid;
+	gap: var(--line);
+}
+
+
+/* ---------- nav ---------- */
+
+body > header {
+	position: sticky;
+	top: 0;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	column-gap: var(--line);
+	min-block-size: 4rem;
+	margin-block-end: calc(var(--line) * -1);
+	padding-block-end: var(--line);
+	background-color: var(--ink);
+}
+
+body > header > a {
+	display: flex;
+	align-items: center;
+	column-gap: 0.4em; /* space between the symbol and "Binding" */
+	padding-inline: var(--pad);
+	background-color: var(--white);
+	font-family: var(--font-logo);
+	font-size: 1.3rem;
+	text-transform: uppercase;
+}
+
+/* the plus logo: sized in em so it grows with the word */
+
+body > header > a img {
+	display: block;
+	inline-size: 0.5em;
+}
+
+body > header ol {
+	display: grid;
+	grid-template-columns: repeat(3, 4rem);
+	column-gap: var(--line);
+	block-size: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body > header li a {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	column-gap: 0.3em; /* space between "01" and the word */
+	block-size: 100%;
+	background-color: var(--white);
+	font-family: var(--font-text);
+	font-weight: 700;
+	font-size: 0.8rem;
+	text-transform: uppercase;
+}
+
+body > header li a:hover {
+	background-color: var(--red);
+	color: var(--white);
+}
+
+/* the essay you are on */
+body > header li a.current {
+	color: var(--red);
+}
+
+/* only the numbers on mobile */
+body > header li span {
+	display: none;
+}
+
+
+/* ---------- footer ---------- */
+
+/* [ logo ] [ top ]
+   [ credit ------ ] */
+
+body > footer {
+	display: grid;
+	gap: var(--line);
+	grid-template-columns: repeat(2, 1fr);
+	grid-template-areas:
+		"logo   top"
+		"credit credit";
+	font-family: var(--font-text);
+	font-weight: 500;
+}
+
+body > footer p {
+	margin: 0;
+}
+
+.footer-logo {
+	grid-area: logo;
+	display: flex;
+	align-items: center;
+	min-block-size: 5rem;
+	padding-inline: var(--pad);
+	background-color: var(--white);
+	font-family: var(--font-logo);
+	font-size: 1.8rem;
+	text-transform: uppercase;
+}
+
+.footer-credit {
+	grid-area: credit;
+	padding: 1.1rem var(--pad);
+	background-color: var(--paper);
+	font-size: 0.5rem;
+	line-height: 1.5;
+}
+
+.footer-top {
+	grid-area: top;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding-inline: var(--pad);
+	background-color: var(--red);
+	color: var(--white);
+	font-weight: 700;
+	font-size: 0.8rem;
+	text-transform: uppercase;
+}
+
+/* grid for three essays, landing page skips these */
+
+/* An empty box between the article's title block and text start.
+   It's article::before, placed in row 2 (right under the title block).
+   The sections fill rows 3, 4, 5… by themselves. */
+article > .article-header {
+	grid-row: 1;
+}
+
+article::before {
+	content: "";
+	grid-row: 2;
+	min-block-size: 4rem;
+	background-color: var(--paper);
+}
+
+/* Numbered section heading*/
+
+.section-heading {
+	display: grid;
+	grid-template-columns: 6rem 1fr;
+	column-gap: var(--line);
+	margin: 0;
+	font-family: var(--font-display);
+	font-weight: 400;
+	text-transform: uppercase;
+}
+
+.section-heading span {
+	display: flex;
+	align-items: center;
+	padding: 1.3rem var(--pad);
+	background-color: var(--white);
+	font-size: 2.1rem;
+	line-height: 1.1;
+}
+
+.section-heading span:first-child {
+	justify-content: center;
+	padding-inline: 0.4rem;
+	font-size: 3.3rem;
+}
+
+/* Running text */
+.body-text {
+	display: flex;
+	flex-direction: column;
+	row-gap: 1.1rem;
+	padding: 1.5rem var(--pad);
+	background-color: var(--white);
+	font-size: 1.1rem;
+	line-height: 1.7;
+}
+
+.body-text p {
+	margin: 0;
+}
+
+.body-text strong {
+	font-weight: 700;
+}
+
+.body-text a {
+	color: var(--red);
+	text-decoration: underline;
+}
+
+/* Statement band: white on ink */
+
+.statement {
+	margin: 0;
+	padding: 2rem var(--pad);
+	background-color: var(--ink);
+	color: var(--white);
+	font-family: var(--font-text);
+	font-weight: 600;
+	font-size: 1.4rem;
+	line-height: 1.4;
+}
+
+.statement strong {
+	font-weight: 800;
+}
+
+/* quote: red by default */
+
+.pull-quote {
+	margin: 0;
+	padding: 1.5rem var(--pad);
+	background-color: var(--red);
+	color: var(--white);
+	font-family: var(--font-display);
+	font-size: 1.9rem;
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+.pull-quote p {
+	margin: 0;
+}
+
+/* "" from blockquote come from CSS */
+.pull-quote p::before { content: open-quote; }
+.pull-quote p::after  { content: close-quote; }
+
+/* Quote row: a + box and a pull quote side by side.
+   Mobile: gets 1 part at a time. Web: + 1, quote 2. */
+
+.quote-row {
+	display: flex;
+	column-gap: var(--line);
+}
+
+.quote-row .plus {
+	flex-grow: 1;
+	flex-basis: 0;
+	min-block-size: auto;
+	font-size: 4.5rem;
+}
+
+.quote-row .pull-quote {
+	flex-grow: 3;
+	flex-basis: 0;
+}
+
+/* plus symbol*/
+
+.plus {
+	min-block-size: 7.5rem;
+	background-color: var(--paper);
+	background-image: url("../images/plus.svg");
+	background-size: 3.5rem;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+/* ---------- Web ---------- */
+
+@media (width > 768px) {
+	body > header {
+		min-block-size: 4.5rem;
+	}
+
+	body > header > a {
+		padding-inline: 2.5rem;
+		font-size: 1.9rem;
+	}
+
+	body > header ol {
+		grid-template-columns: repeat(3, 12.5rem);
+	}
+
+	body > header li a {
+		font-size: 0.9rem;
+	}
+
+	body > header li span {
+		display: inline;
+	}
+
+	/* footer: [ binding (logo) ] [ credit ------ ] [ top ] */
+
+	body > footer {
+		grid-template-columns: 1fr 2fr 1fr;
+		grid-template-areas: "logo credit top";
+		min-block-size: 7.5rem;
+	}
+
+	.footer-logo {
+		min-block-size: auto;
+		padding-inline: 1.8rem;
+		font-size: 2.8rem;
+	}
+
+	.footer-credit {
+		display: flex;
+		align-items: center;
+		font-size: 1.3rem;
+		line-height: 1.2;
+	}
+
+	.footer-top {
+		font-size: 1.9rem;
+
+	}
+	article::before {
+		min-block-size: 9.9rem;
+	}
+
+	.section-heading {
+		grid-template-columns: 1fr 5fr;
+		min-block-size: 10.8rem;
+	}
+
+	.section-heading span {
+		padding: 1.8rem var(--pad);
+		font-size: 4.5rem;
+		line-height: 1.1;
+	}
+
+	.section-heading span:first-child {
+		font-size: 5.6rem;
+	}
+
+	.body-text {
+		row-gap: 1.3rem;
+		padding: 2.3rem;
+		font-size: 1.3rem;
+	}
+
+	.statement {
+		padding: 2.3rem 3.8rem 2.3rem 5rem;
+		font-size: 2rem;
+	}
+
+	.pull-quote {
+		padding: 2.5rem;
+		font-size: 3.8rem;
+		line-height: 1.1;
+	}
+
+	.plus {
+		font-size: 11rem;
+	}
+
+	.quote-row .plus {
+		font-size: 11rem;
+	}
+
+	.quote-row .pull-quote {
+		flex-grow: 2;
+	}
 }

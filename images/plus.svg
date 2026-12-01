@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 560 560">
+  <title>Four-way curved symbol</title>
+  <g id="symbol" fill="#000000">
+    <path id="top-left" d="M214,10H276V176A100,100,0,0,1,176,276H10V214H176A38,38,0,0,0,214,176Z"/>
+    <path id="top-right" d="M346,10H284V176A100,100,0,0,0,384,276H550V214H384A38,38,0,0,1,346,176Z"/>
+    <path id="bottom-left" d="M214,550H276V384A100,100,0,0,0,176,284H10V346H176A38,38,0,0,1,214,384Z"/>
+    <path id="bottom-right" d="M346,550H284V384A100,100,0,0,1,384,284H550V346H384A38,38,0,0,0,346,384Z"/>
+  </g>
+</svg>
