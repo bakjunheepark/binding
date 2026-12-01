@@ -169,8 +169,12 @@ body > footer p {
 	grid-area: credit;
 	padding: 1.1rem var(--pad);
 	background-color: var(--paper);
-	font-size: 0.5rem;
+	font-size: 1rem;
 	line-height: 1.5;
+}
+
+.footer-year {
+	font-size: 1rem;
 }
 
 .footer-top {
@@ -182,7 +186,7 @@ body > footer p {
 	background-color: var(--red);
 	color: var(--white);
 	font-weight: 700;
-	font-size: 0.8rem;
+	font-size: 1.3rem;
 	text-transform: uppercase;
 }
 

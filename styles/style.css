@@ -27,30 +27,67 @@ h1 {
 }
 
 
-/* ---------- Intro + Colophon ---------- */
+/* ---------- Order: intro, readings, colophon ---------- */
+
+main {
+	grid-template-areas:
+		"intro"
+		"nav"
+		"colophon";
+}
+
+.intro     { grid-area: intro; }
+.colophon  { grid-area: colophon; }
+main > nav { grid-area: nav; }
+
+
+/* ---------- Intro + Colophon ----------
+   [ label ] [ text ---------------- ]
+   the label turns sideways in its own narrow column */
 
 .intro,
 .colophon {
-	display: flex;
-	flex-direction: column;
-	row-gap: 0.9rem;
-	padding: 1.5rem var(--pad) 1.8rem;
+	display: grid;
+	grid-template-columns: 3.5rem minmax(0, 1fr);
+	column-gap: var(--line);
+}
+
+/* the label column's background box */
+.intro::before,
+.colophon::before {
+	content: "";
+	grid-area: 1 / 1;
+}
+
+.intro::before,
+.intro p {
+	background-color: var(--white);
+}
+
+.colophon::before,
+.colophon p {
 	background-color: var(--card-2);
 }
 
+/* the label sits on top of that box, turned sideways */
 .intro h2,
 .colophon h2 {
+	grid-area: 1 / 1;
+	justify-self: center;
+	align-self: center;
 	margin: 0;
+	rotate: -90deg;
 	font-family: var(--font-display);
 	font-weight: 400;
-	font-size: 2.3rem;
-	line-height: 1.2;
+	font-size: 1.3rem;
+	line-height: 1;
 	text-transform: uppercase;
 }
 
 .intro p,
 .colophon p {
 	margin: 0;
+	padding: 1.5rem var(--pad);
 	font-family: 'Inter', sans-serif;
 	font-size: 1.1rem;
 	line-height: 1.5;
@@ -74,7 +111,7 @@ main > nav li {
 	gap: var(--line);
 }
 
-/* cards 01 and 02 carry a + box:
+/* articles and +:
    on mobile it stacks & on web it sits together */
 
 main > nav li:nth-child(1)::after,
@@ -201,9 +238,10 @@ body > footer {
 /* =========================================
    Web
 
-   [ intro ] [    ] [ colophon -------- ]
-   [       ] [ 01        ] [ +          ]
+   [ intro ---------------------------- ]
+   [ +    ] [ 01        ] [ +           ]
    [ 02         ] [ +    ] [ 03         ]
+   [ colophon ------------------------- ]
    [ logo ] [ credit ] [ year ] [ top   ]
    ========================================= */
 
@@ -216,42 +254,21 @@ body > footer {
 	}
 
 
-	/* ---------- Top row: intro | empty | colophon ----------
-	   1fr + 0.6fr + 1.4fr = 3fr  */
-
-	main {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr) minmax(0, 1.4fr);
-		grid-template-areas:
-			"intro empty colophon"
-			"nav   nav   nav";
-	}
-
-	.intro     { grid-area: intro; }
-	.colophon  { grid-area: colophon; }
-	main > nav { grid-area: nav; }
-
-	/* the empty paper box */
-
-	main::before {
-		content: "";
-		grid-area: empty;
-		background-color: var(--paper);
-	}
+	/* ---------- Intro + Colophon ---------- */
 
 	.intro,
 	.colophon {
-		min-block-size: 19rem;
-		padding: 1.8rem var(--pad);
+		grid-template-columns: 5.8rem minmax(0, 1fr);
 	}
 
 	.intro h2,
 	.colophon h2 {
-		font-size: 2.8rem;
+		font-size: 1.5rem;
 	}
 
 	.intro p,
 	.colophon p {
-		margin-block: auto;
+		padding: 2rem;
 		font-size: 1.3rem;
 	}
 
@@ -265,10 +282,15 @@ body > footer {
 			"two   two three";
 	}
 
+	/* the first box now carries the + too */
 	main > nav ol::before {
 		content: "";
 		grid-area: empty;
 		background-color: var(--paper);
+		background-image: url("../images/plus.svg");
+		background-size: 5.4rem;
+		background-position: center;
+		background-repeat: no-repeat;
 	}
 
 	main > nav li:nth-child(1) { grid-area: one; }
@@ -306,7 +328,7 @@ body > footer {
 
 	body > footer {
 		grid-template-columns: 3fr 6.6fr 2.3fr 2.5fr;
-		grid-template-rows: 5.9rem minmax(6.3rem, auto);
+		grid-template-rows: minmax(5.9rem, auto); /* one row only */
 		grid-template-areas:
 			"logo credit year  top";
 		min-block-size: auto;
