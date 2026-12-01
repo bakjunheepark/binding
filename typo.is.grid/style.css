@@ -76,38 +76,6 @@
 	display: none;
 }
 
-.byline {
-	grid-area: byline;
-	margin: 0;
-	padding: 1.5rem var(--pad);
-	background-color: var(--white);
-	font-weight: 500;
-	font-size: 1rem;
-	line-height: 1.2;
-}
-
-.original {
-	grid-area: original;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	min-block-size: 4.3rem;
-	padding-inline: var(--pad);
-	background-color: var(--paper);
-	font-weight: 700;
-	font-size: 1rem;
-	text-transform: uppercase;
-}
-
-.original span {
-	font-size: 1.5rem;
-}
-
-.original:hover {
-	color: var(--red);
-}
-
-
 /* ---------- Quotes in ink here ---------- */
 
 .pull-quote {

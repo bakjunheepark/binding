@@ -16,7 +16,7 @@ h1 {
 	font-family: var(--font-display);
 	font-weight: 400;
 	font-size: clamp(4rem, 25vw, 6.3rem);
-	line-height: 1;
+	line-height: 1.1;
 	text-transform: uppercase;
 }
 
@@ -149,7 +149,7 @@ main > nav a {
 	margin: 0 0 1rem;
 	font-family: var(--font-display);
 	font-weight: 400;
-	font-size: 2.5rem;
+	font-size: 3rem;
 	line-height: 1.1;
 	text-transform: uppercase;
 }
@@ -230,7 +230,7 @@ body > footer {
 	justify-self: end;
 	align-self: end;
 	padding: 1.1rem var(--pad);
-	font-size: 0.8rem;
+	font-size: 1rem;
 	line-height: 1.5;
 }
 
@@ -248,9 +248,9 @@ body > footer {
 @media (width > 768px) {
 
 	h1 {
-		min-block-size: 47rem;
+		min-block-size: 55rem;
 		padding-inline: 3rem;
-		font-size: clamp(6.3rem, 11.7vw, 10.5rem);
+		font-size: clamp(6rem, 16vw, 14rem);
 	}
 
 
@@ -272,6 +272,9 @@ body > footer {
 		font-size: 1.3rem;
 	}
 
+	.colophon p + p {
+		padding-block-start: 0;
+	}
 
 	/* ---------- Articles (3 columns, 2 rows) ---------- */
 
@@ -334,14 +337,21 @@ body > footer {
 		min-block-size: auto;
 	}
 
-	.footer-credit,
+	.footer-credit {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		padding: 0 var(--pad);
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+
 	.footer-year {
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		padding: 0 var(--pad);
-		font-size: 1.3rem;
-		line-height: 1.5;
+		font-size: 1.5rem;
 	}
 
 	/* on web the year is a box of its own */

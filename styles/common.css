@@ -13,9 +13,10 @@
 	--card-2: #d1d1d1; /* 02 modernist */
 	--card-3: #737373; /* 03 unbuild */
 
-	--font-display: 'Anton', sans-serif;      /* headlines */
-	--font-text: 'Archivo', sans-serif;       /* text */
-	--font-logo: 'Bebas Neue', sans-serif;    /* BINDING */
+	--font-display: 'Anton', sans-serif;
+	--font-text: 'Archivo-Regular', sans-serif;
+	--font-logo: 'Bebas Neue', sans-serif;
+	--font-tb: 'Archivo-Medium', sans-serif;
 
 	--line: 2px; /* the grid lines */
 
@@ -27,6 +28,33 @@
 	}
 }
 
+@font-face {
+	font-family: 'Anton';
+	src: url('../fonts/Anton-Regular.ttf') format('truetype');
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Bebas Neue';
+	src: url('../fonts/BebasNeue-Regular.ttf') format('truetype');
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Archivo-Regular';
+	src: url('../fonts/Archivo-VariableFont_wdth\,wght.ttf') format('truetype');
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Archivo-Medium';
+	src: url('../fonts/Archivo-VariableFont_wdth\,wght.ttf') format('truetype');
+	font-weight: 600;
+	font-display: swap;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -38,7 +66,7 @@ html {
 body {
 	display: grid;
 	row-gap: var(--line);
-	max-inline-size: 100rem;
+	max-inline-size: 80rem;
 	margin-inline: auto;
 	padding: 0;
 	border: var(--line) solid var(--ink);
@@ -111,7 +139,7 @@ body > header li a {
 	column-gap: 0.3em; /* space between "01" and the word */
 	block-size: 100%;
 	background-color: var(--white);
-	font-family: var(--font-text);
+	font-family: var(--font-tb);
 	font-weight: 700;
 	font-size: 0.8rem;
 	text-transform: uppercase;
@@ -132,25 +160,57 @@ body > header li span {
 	display: none;
 }
 
+/* info and "Read original article" in essay pages */
+
+.byline {
+	grid-area: byline;
+	margin: 0;
+	padding: 1.5rem var(--pad);
+	background-color: var(--paper);
+	font-weight: 500;
+	font-size: 1rem;
+	line-height: 1.2;
+}
+
+.original {
+	grid-area: original;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	min-block-size: 4.3rem;
+	padding-inline: var(--pad);
+	background-color: var(--white);
+	font-family: var(--font-tb);
+	font-size: 1rem;
+	text-transform: uppercase;
+}
+
+.original span {
+	font-size: 1.5rem;
+}
+
+.original:hover {
+	color: var(--red);
+}
 
 /* ---------- footer ---------- */
 
-/* [ logo ] [ top ]
-   [ credit ------ ] */
+/* [ credit ----- ]
+   [ logo ] [ top ] */
 
 body > footer {
 	display: grid;
 	gap: var(--line);
 	grid-template-columns: repeat(2, 1fr);
 	grid-template-areas:
-		"logo   top"
-		"credit credit";
-	font-family: var(--font-text);
+		"credit credit"
+		"logo top";
 	font-weight: 500;
 }
 
 body > footer p {
 	margin: 0;
+	font-family: var(--font-text);
 }
 
 .footer-logo {
@@ -173,10 +233,6 @@ body > footer p {
 	line-height: 1.5;
 }
 
-.footer-year {
-	font-size: 1rem;
-}
-
 .footer-top {
 	grid-area: top;
 	display: flex;
@@ -185,7 +241,7 @@ body > footer p {
 	padding-inline: var(--pad);
 	background-color: var(--red);
 	color: var(--white);
-	font-weight: 700;
+	font-family: var(--font-tb);
 	font-size: 1.3rem;
 	text-transform: uppercase;
 }
@@ -339,15 +395,32 @@ article::before {
 	}
 
 	body > header ol {
-		grid-template-columns: repeat(3, 12.5rem);
+		grid-template-columns: repeat(3, 14rem);
 	}
 
 	body > header li a {
-		font-size: 0.9rem;
+		font-size: 1rem;
 	}
 
 	body > header li span {
 		display: inline;
+	}
+
+	/* article info */
+
+	.byline {
+		padding: 2rem;
+		font-size: 1.3rem;
+	}
+
+	.original {
+		min-block-size: 5.3rem;
+		padding-inline: 2.4rem;
+		font-size: 1.1rem;
+	}
+
+	.original span {
+		font-size: 1.8rem;
 	}
 
 	/* footer: [ binding (logo) ] [ credit ------ ] [ top ] */
@@ -373,8 +446,11 @@ article::before {
 
 	.footer-top {
 		font-size: 1.9rem;
-
+		&:hover {
+			background-color: var(--ink);
+		}
 	}
+
 	article::before {
 		min-block-size: 9.9rem;
 	}

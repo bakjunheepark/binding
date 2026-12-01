@@ -58,9 +58,9 @@ blockquote.statement {
 }
 
 .void {
-	inline-size: 0.6em;
+	inline-size: 0.7em;
 	block-size: 0.7em;
-	border: 1px dashed var(--red);
+	border: 2px dashed var(--red);
 }
 
 /* grid illustration: 1 row on mobile, 2 × 2 on web */
@@ -83,7 +83,7 @@ blockquote.statement {
 .hero-modules span::before {
 	content: "";
 	grid-area: 1 / 1;
-	inline-size: 75%;
+	inline-size: 65%;
 	aspect-ratio: 1;
 	background-color: var(--ink);
 }
@@ -105,41 +105,9 @@ blockquote.statement {
 
 /* 4: a dashed outline */
 .hero-modules span:nth-child(4)::before {
-	border: 1.6px dashed var(--ink);
+	border: 2px dashed var(--ink);
 	background-color: transparent;
 }
-
-.byline {
-	grid-area: byline;
-	margin: 0;
-	padding: 1.5rem var(--pad);
-	background-color: var(--paper);
-	font-weight: 500;
-	font-size: 1rem;
-	line-height: 1.2;
-}
-
-.original {
-	grid-area: original;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	min-block-size: 4.3rem;
-	padding-inline: var(--pad);
-	background-color: var(--white);
-	font-weight: 700;
-	font-size: 1rem;
-	text-transform: uppercase;
-}
-
-.original span {
-	font-size: 1.5rem;
-}
-
-.original:hover {
-	color: var(--red);
-}
-
 
 /* ---------- inbetween text illustrations ---------- */
 
