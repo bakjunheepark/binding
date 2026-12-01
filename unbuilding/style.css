@@ -4,17 +4,20 @@
 
 
 /* this article is set on paper */
+
 .section-heading span,
 .body-text {
 	background-color: var(--paper);
 }
 
 /* sub-sections smaller number */
+
 .section-heading.sub span:first-child {
 	font-size: 1.9rem;
 }
 
 /* quotations set as statements */
+
 blockquote.statement {
 	margin: 0;
 }
@@ -22,7 +25,6 @@ blockquote.statement {
 .statement p {
 	margin: 0;
 }
-
 
 /* ---------- Title ---------- */
 
@@ -384,7 +386,7 @@ blockquote.statement {
 	.text-row::after,
 	.statement-row::after {
 		content: "";
-		background-color: var(--paper);
+		background-color: var(--white);
 	}
 
 

@@ -60,6 +60,8 @@
 
 /* the spaces between words become + signs */
 .sorts .space {
+	min-block-size: 0; /* keep the bigger + from making its row taller */
+	overflow: hidden;
 	background-color: transparent;
 	color: var(--ink);
 	font-family: var(--font-text);
@@ -71,7 +73,7 @@
 	content: "+";
 }
 
-/* the 6 outlined squares only show on web */
+/* the 4 squares only show on web */
 .hero-squares {
 	display: none;
 }
@@ -116,42 +118,43 @@
 
 @media (width > 768px) {
 
-	/* ---------- Title ---------- */
+	/* ---------- Title ----------
+	   [ title ] [ squares  ]
+	   [ title ] [ byline   ]
+	   [ title ] [ original ] */
 
 	.article-header {
 		grid-template-columns: 7fr 5fr;
+		grid-template-rows: 1fr auto auto; /* extra height goes to the squares */
 		grid-template-areas:
-			"title   title"
-			"squares byline"
-			"squares original";
+			"title squares"
+			"title byline"
+			"title original";
 	}
 
+	/* same 5 columns as mobile, now in the left part only */
 	.sorts {
-		grid-template-columns: repeat(10, minmax(0, 1fr));
-		gap: 0.5rem 0.3rem;
 		align-content: center;
-		min-block-size: 31rem;
-		padding-block: 0;
-		font-size: min(7.4vw, 6.7rem);
+		padding: 2rem;
+		font-size: min(9.4vw, 8.5rem);
 	}
 
-	.sorts span {
-		aspect-ratio: 139 / 127;
-	}
-
+	/* 2 × 2 checkerboard */
 	.hero-squares {
 		grid-area: squares;
-		display: flex;
-		align-items: center;
-		column-gap: min(1.9rem, 2.1vw);
-		padding-inline: 2.9rem;
-		background-color: var(--ink);
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		grid-template-rows: repeat(2, 1fr);
+		gap: var(--line);
 	}
 
 	.hero-squares span {
-		inline-size: min(6.2rem, 6.9vw);
-		aspect-ratio: 1;
-		border: var(--line) solid var(--white);
+		background-color: var(--white);
+	}
+
+	.hero-squares span:nth-child(1),
+	.hero-squares span:nth-child(4) {
+		background-color: var(--ink);
 	}
 
 	.byline {
@@ -174,7 +177,7 @@
 
 	.text-row {
 		display: grid;
-		grid-template-columns: 1fr 3fr 2fr;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 2fr);
 		column-gap: var(--line);
 	}
 
@@ -204,12 +207,12 @@
 
 	.modules {
 		justify-content: center;
-		column-gap: min(1.9rem, 2vw);
+		column-gap: min(1.9rem, 2%);
 		padding: 2rem;
 	}
 
 	.modules span {
-		inline-size: min(7.3rem, 8vw);
+		inline-size: min(7.3rem, 8%);
 	}
 
 	.modules span:nth-child(n + 7) {

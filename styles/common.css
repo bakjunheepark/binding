@@ -23,7 +23,7 @@
 	--pad: 1.3rem;   /* inside every box */
 	--space: 1.5rem;
 
-	@media (width > 960px) {
+	@media (width > 768px) {
 		--pad: 2rem;
 	}
 }
@@ -262,6 +262,12 @@ article::before {
 	background-color: var(--paper);
 }
 
+article::after {
+	content: "";
+	min-block-size: 4rem;
+	background-color: var(--paper);
+}
+
 /* Numbered section heading*/
 
 .section-heading {
@@ -426,9 +432,9 @@ article::before {
 	/* footer: [ binding (logo) ] [ credit ------ ] [ top ] */
 
 	body > footer {
-		grid-template-columns: 1fr 2fr 1fr;
+		grid-template-columns: 1fr 2.3fr 0.7fr;
 		grid-template-areas: "logo credit top";
-		min-block-size: 7.5rem;
+		min-block-size: 5rem;
 	}
 
 	.footer-logo {
@@ -452,7 +458,11 @@ article::before {
 	}
 
 	article::before {
-		min-block-size: 9.9rem;
+		min-block-size: 8rem;
+	}
+
+	article::after {
+		min-block-size: 8rem;
 	}
 
 	.section-heading {

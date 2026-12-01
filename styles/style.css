@@ -248,9 +248,9 @@ body > footer {
 @media (width > 768px) {
 
 	h1 {
-		min-block-size: 55rem;
+		min-block-size: 38rem;
 		padding-inline: 3rem;
-		font-size: clamp(6rem, 16vw, 14rem);
+		font-size: clamp(6rem, 16vw, 12.5rem);
 	}
 
 
@@ -331,7 +331,7 @@ body > footer {
 
 	body > footer {
 		grid-template-columns: 3fr 6.6fr 2.3fr 2.5fr;
-		grid-template-rows: minmax(5.9rem, auto); /* one row only */
+		grid-template-rows: minmax(5rem, auto); /* one row only */
 		grid-template-areas:
 			"logo credit year  top";
 		min-block-size: auto;
