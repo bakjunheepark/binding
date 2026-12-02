@@ -136,7 +136,6 @@ main > nav a {
 .grid {
 	display: flex;
 	justify-content: space-between;
-	font-weight: 700;
 	font-size: 1.3rem;
 	line-height: 1;
 }
@@ -144,7 +143,6 @@ main > nav a {
 .grid-body h2 {
 	margin: 0 0 1rem;
 	font-family: var(--font-display);
-	font-weight: 400;
 	font-size: 3rem;
 	line-height: 1.1;
 	text-transform: uppercase;
@@ -157,34 +155,44 @@ main > nav a {
 
 /* ----------grid illustrations ---------- */
 
-/* typography is a grid: four squares in a row */
-.squares {
-	display: flex;
-	justify-content: center;
-	column-gap: 0.9rem;
+/* the squares are emoticon added by pseudo */
+
+.squares::before {
+	display: block;
+	padding-inline-start: 0.2em;   /* same as letter-spacing, keeps the row centred */
+	font-size: 5rem;
+	line-height: 1;
+	letter-spacing: 0.2em;   /* space between the squares */
+	text-align: center;
+	color: var(--ink);
 }
 
-.squares span {
-	inline-size: min(3.5rem, 20%); /* 3.5rem or smaller if the card is narrow */
-	aspect-ratio: 1;
-	background-color: var(--ink);
+/* 01: four black squares */
+main > nav li:nth-child(1) .squares::before {
+	content: "■■■■";
+	letter-spacing: 0.03em;
+	font-size: min(8rem, 30vw);
+	padding-inline-start: 0.05em;  /* same as letter-spacing, keeps the row centred */
 }
 
-/* unbuilding 2 */
-.squares .window {
-	border: 1rem solid var(--ink);
-	background-color: var(--red);
+/* 03: unbuilding */
+main > nav li:nth-child(3) .squares {
+	text-align: center;
 }
 
-/* unbuilding 3 */
-.squares .outline {
-	border: 2px solid var(--paper);
-	background-color: transparent;
+main > nav li:nth-child(3) .squares::before {
+	content: "▣■□";
+	display: inline;
 }
 
-/* unbuilding 4 */
-.squares .dashed {
-	border-style: dashed;
+/* ⬚ comes from a different font and draws bigger, so it's scaled down to match */
+main > nav li:nth-child(3) .squares::after {
+	content: "⬚";
+	font-size: 3.7rem;
+	line-height: 1;
+	color: var(--ink);
+	display: inline-block; /* lets translate move it */
+	translate: 0 -0.15em;
 }
 
 /* the modernist grid (4 squares make 1 square) */
@@ -197,7 +205,7 @@ main > nav a {
 
 .quarters span {
 	aspect-ratio: 1;
-	border: 1.5px solid var(--ink);
+	border: 0.1rem solid var(--ink);
 	background-color: var(--paper);
 }
 
@@ -345,6 +353,7 @@ main > nav a {
 	}
 
 	/* on web the year is a box of its own */
+	
 	.footer-year {
 		grid-area: year;
 		justify-self: stretch;
