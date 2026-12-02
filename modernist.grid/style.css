@@ -5,16 +5,6 @@
 
 /* ---------- Title ---------- */
 
-.article-header {
-	display: grid;
-	gap: var(--line);
-	grid-template-areas:
-		"title"
-		"modules"
-		"byline"
-		"original";
-}
-
 .article-header h1 {
 	grid-area: title;
 	display: flex;
@@ -124,14 +114,6 @@
 
 	/* ---------- Title left, squares and info right ---------- */
 
-	.article-header {
-		grid-template-columns: 7fr 5fr;
-		grid-template-areas:
-			"title modules"
-			"title byline"
-			"title original";
-	}
-
 	.article-header h1 {
 		padding: 6.4rem 2.5rem 2rem;
 		font-size: clamp(6rem, 12.2vw, 11rem);
@@ -172,8 +154,7 @@
 		row-gap: 0;
 	}
 
-	.section-heading,
-	.quote-row {
+	.section-heading {
 		margin-block-end: var(--line);
 	}
 
@@ -191,11 +172,6 @@
 
 	/* ---------- Text rows: [ side ] [ text ] [ notes ] ---------- */
 
-	.text-row {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 2fr);
-	}
-
 	.text-row::before,
 	.text-row::after,
 	.statement-row::before,
@@ -205,24 +181,13 @@
 		background-color: var(--paper);
 	}
 
-	/* ---------- Statement rows ----------
-	   default: [ statement --------- ] [ notes ]
-	   .inset:  [ side ] [ statement ------------ ]
-	   .narrow: [ side ] [ statement ] [ notes ]
-	*/
-
-	.statement-row {
-		display: grid;
-		grid-template-columns: 4fr 2fr;
-	}
-
 	/* default has no side box */
 	.statement-row::before {
 		content: none;
 	}
 
 	.statement-row.inset {
-		grid-template-columns: 1fr 5fr;
+		grid-template-columns: 1fr 6fr;
 	}
 
 	.statement-row.inset::before {
@@ -238,7 +203,7 @@
 	}
 
 	.statement-row.narrow {
-		grid-template-columns: 1fr 3fr 2fr;
+		grid-template-columns: 1fr 4fr 2fr;
 	}
 
 	.statement-row.narrow::before {
@@ -254,7 +219,7 @@
 
 	.figure-row {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 5fr);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 6fr);
 		background-color: transparent;
 	}
 
@@ -272,7 +237,7 @@
 		padding: 2.6rem 3.2rem;
 	}
 
-	.tatami .two, {
+	.tatami .two {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
 		gap: 0.6rem 0.8rem;
@@ -305,4 +270,3 @@
 	.footer-credit {
 		color: var(--ink);
 	}
-}

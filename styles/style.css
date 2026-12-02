@@ -132,6 +132,10 @@ main > nav a {
 	color: var(--white);
 }
 
+.grid-body br {
+	display: none;
+}
+
 /* number + year */
 .grid {
 	display: flex;
@@ -252,7 +256,7 @@ main > nav li:nth-child(3) .squares::after {
 
 	.intro,
 	.colophon {
-		grid-template-columns: 5.8rem minmax(0, 1fr);
+		grid-template-columns: 6rem 1fr;;
 	}
 
 	.intro h2,
@@ -273,62 +277,66 @@ main > nav li:nth-child(3) .squares::after {
 	/* ---------- Articles (3 columns, 2 rows) ---------- */
 
 	main > nav ol {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(3, 1fr);
 		grid-template-areas:
 			"empty one one"
-			"two   two three";
+			"two two three";
 	}
 
-	/* the first box now carries the + too */
+	/* empty box */
 	main > nav ol::before {
 		content: "";
 		grid-area: empty;
 		background-color: var(--paper);
-		background-image: url("../images/plus.svg");
-		background-size: 5.4rem;
-		background-position: center;
-		background-repeat: no-repeat;
 	}
 
 	main > nav li:nth-child(1) { grid-area: one; }
 	main > nav li:nth-child(2) { grid-area: two; }
 	main > nav li:nth-child(3) { grid-area: three; }
 
-	/* [ card ] [ + ] side by side */
+	/* one and two: [ card ] [ + ] */
 	main > nav li:nth-child(1),
 	main > nav li:nth-child(2) {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(2, 1fr);
 	}
 
+	/* bigger symbol on web */
 	main > nav li:nth-child(1)::after,
 	main > nav li:nth-child(2)::after {
 		background-size: 5.4rem;
 	}
 
+	/* the red box */
 	main > nav a {
 		min-block-size: 24rem;
 		padding: 1.8rem var(--pad) 2.5rem;
 	}
 
-	/* the drawing floats in the middle of the card */
+	/* the drawing */
 	.squares,
 	.quarters {
 		margin-block: auto;
 	}
 
 	.grid-body h2 {
-		font-size: clamp(2.5rem, 3.5vw, 3.1rem);
+		font-size: clamp(3rem, 3.5vw, 4rem);
 	}
 
+	.grid-body br {
+		display: inline;
+	}
 
 	/* ---------- Footer ---------- */
 
 	body > footer {
-		grid-template-columns: 3fr 6.6fr 2.3fr 2.5fr;
-		grid-template-rows: minmax(5rem, auto); /* one row only */
+		grid-template-columns: 3fr 7fr 2fr 2.5fr;
 		grid-template-areas:
-			"logo credit year  top";
-		min-block-size: auto;
+			"logo credit year top";
+		min-block-size: 5rem;     /*  height */
+	}
+	.footer-logo {
+		display: flex;
+		align-items: center;
 	}
 
 	.footer-credit br {
@@ -341,7 +349,6 @@ main > nav li:nth-child(3) .squares::after {
 		align-items: center;
 		padding: 0 var(--pad);
 		font-size: 1rem;
-		line-height: 1.5;
 	}
 
 	.footer-year {
@@ -353,7 +360,7 @@ main > nav li:nth-child(3) .squares::after {
 	}
 
 	/* on web the year is a box of its own */
-	
+
 	.footer-year {
 		grid-area: year;
 		justify-self: stretch;
@@ -363,9 +370,5 @@ main > nav li:nth-child(3) .squares::after {
 
 	.footer-top {
 		justify-content: center;
-	}
-
-	.footer-top span {
-		display: none;
 	}
 }

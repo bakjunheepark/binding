@@ -28,16 +28,6 @@ blockquote.statement {
 
 /* ---------- Title ---------- */
 
-.article-header {
-	display: grid;
-	gap: var(--line);
-	grid-template-areas:
-		"title"
-		"modules"
-		"byline"
-		"original";
-}
-
 .article-header h1 {
 	grid-area: title;
 	display: flex;
@@ -315,14 +305,6 @@ blockquote.statement {
 
 	/* ---------- Title ---------- */
 
-	.article-header {
-		grid-template-columns: 7fr 5fr;
-		grid-template-areas:
-			"title modules"
-			"title byline"
-			"title original";
-	}
-
 	.article-header h1 {
 		justify-content: flex-end;
 		padding: 2rem 2.5rem 8.1rem;
@@ -351,7 +333,7 @@ blockquote.statement {
 		border-width: 2px;
 	}
 
-	.byline {
+	.info {
 		padding: 2rem;
 		font-size: 1.3rem;
 	}
@@ -376,28 +358,12 @@ blockquote.statement {
 
 	/* ---------- Text rows: [ side ] [ text ] [ notes ] ---------- */
 
-	.text-row {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 2fr);
-		column-gap: var(--line);
-	}
-
 	.text-row::before,
 	.text-row::after,
 	.statement-row::after {
 		content: "";
 		background-color: var(--white);
 	}
-
-
-	/* ---------- Statement rows: [ statement ] [ empty ] ---------- */
-
-	.statement-row {
-		display: grid;
-		grid-template-columns: minmax(0, 4fr) minmax(0, 2fr);
-		column-gap: var(--line);
-	}
-
 
 	/* ---------- illustrations ---------- */
 
