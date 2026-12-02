@@ -27,7 +27,6 @@
 	padding-block: 1.2rem;
 	background-color: var(--white);
 	font-family: var(--font-display);
-	font-weight: 400;
 	font-size: 18.4vw;
 	line-height: 1;
 	text-transform: uppercase;
@@ -57,7 +56,6 @@
 	background-color: transparent;
 	color: var(--ink);
 	font-family: var(--font-text);
-	font-weight: 800;
 	font-size: 1.3em;
 }
 
@@ -88,7 +86,6 @@
 
 .modules span {
 	inline-size: 3rem;
-	aspect-ratio: 1;
 	border: var(--line) solid var(--ink);
 }
 
@@ -176,7 +173,7 @@
 
 
 	/* ---------- Statement rows: [ statement ] [ empty ] ---------- */
-	
+
 	.statement-row::after {
 		content: "";
 		background-color: var(--white);

@@ -36,7 +36,6 @@ blockquote.statement {
 	padding: 3.8rem 0.6rem 1.7rem;
 	background-color: var(--paper);
 	font-family: var(--font-display);
-	font-weight: 400;
 	font-size: min(28.7vw, 9rem);
 	line-height: 0.9;
 	text-transform: uppercase;
@@ -167,7 +166,6 @@ blockquote.statement {
 	background-color: var(--paper);
 	list-style: none;
 	font-family: 'Roboto Flex', sans-serif;
-	font-weight: 400;
 	font-size: 2.8rem;
 	line-height: 1.1;
 }
@@ -191,7 +189,6 @@ blockquote.statement {
 .chance span:nth-child(6) { font-weight: 200; }
 
 .negation {
-	font-weight: 100;
 	opacity: 0.5;
 }
 
@@ -202,19 +199,16 @@ blockquote.statement {
 }
 
 .reversal span {
-	font-weight: 700;
 	scale: -1 1;
 }
 
 .incompleteness {
 	block-size: 0.9em;
 	color: var(--red);
-	font-weight: 900;
 	font-size: 0.9em;
 }
 
 .failure {
-	font-weight: 300;
 	padding-block-end: 1em;
 }
 
@@ -226,19 +220,16 @@ blockquote.statement {
 
 
 .speculation span:first-child {
-	font-weight: 300;
 	font-style: italic;
 	opacity: 0.6;
 }
 
 .speculation span:last-child {
 	color: var(--red);
-	font-weight: 900;
 }
 
 .repetition {
 	display: grid;
-	font-weight: 500;
 	padding-block-end: 0.6em;
 }
 
@@ -266,7 +257,6 @@ blockquote.statement {
 .comedy span {
 	margin-block: 0.3em;
 	color: var(--red);
-	font-weight: 1000;
 	rotate: -7deg;
 }
 
@@ -282,14 +272,12 @@ blockquote.statement {
 	list-style: none;
 	color: hsla(0, 0%, 7%, 0.5);
 	font-family: 'Roboto Flex', sans-serif;
-	font-weight: 300;
 	font-size: 1.3rem;
 	line-height: 1.5;
 }
 
 .questions strong {
 	color: var(--ink);
-	font-weight: 700;
 }
 
 .questions strong:last-of-type {
@@ -386,7 +374,6 @@ blockquote.statement {
 	}
 
 	.photo span {
-		flex-grow: 0;
 		flex-basis: auto;
 		inline-size: 6.3rem;
 	}
