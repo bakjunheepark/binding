@@ -18,14 +18,10 @@
 	--font-logo: 'Bebas Neue', sans-serif;
 	--font-tb: 'Archivo-Medium', sans-serif;
 
-	--line: 2px; /* the grid lines */
+	--line: 0.13rem; /* the grid lines */
 
 	--pad: 1.3rem;   /* inside every box */
 	--space: 1.5rem;
-
-	@media (width > 768px) {
-		--pad: 2rem;
-	}
 }
 
 @font-face {
@@ -62,7 +58,8 @@ html {
 	background-color: var(--paper);
 }
 
-/* the black background shows through the gaps and becomes the lines */
+/* the black background shows through the gaps = lines */
+
 body {
 	display: grid;
 	row-gap: var(--line);
@@ -99,8 +96,7 @@ body > header {
 	grid-template-columns: 1fr auto;
 	column-gap: var(--line);
 	min-block-size: 4rem;
-	margin-block-end: calc(var(--line) * -1);
-	padding-block-end: var(--line);
+	padding-block-end: var(--line); /* lining */
 	background-color: var(--ink);
 }
 
@@ -119,10 +115,10 @@ body > header > a {
 
 body > header > a img {
 	display: block;
-	inline-size: 0.5em;
+	inline-size: 0.7em;
 }
 
-body > header ol {
+body > header ol { /* 1,2,3 */
 	display: grid;
 	grid-template-columns: repeat(3, 4rem);
 	column-gap: var(--line);
@@ -140,7 +136,6 @@ body > header li a {
 	block-size: 100%;
 	background-color: var(--white);
 	font-family: var(--font-tb);
-	font-weight: 700;
 	font-size: 0.8rem;
 	text-transform: uppercase;
 }
@@ -150,7 +145,7 @@ body > header li a:hover {
 	color: var(--white);
 }
 
-/* the essay you are on */
+/* the essay currently on */
 body > header li a.current {
 	color: var(--red);
 }
@@ -158,39 +153,6 @@ body > header li a.current {
 /* only the numbers on mobile */
 body > header li span {
 	display: none;
-}
-
-/* info and "Read original article" in essay pages */
-
-.byline {
-	grid-area: byline;
-	margin: 0;
-	padding: 1.5rem var(--pad);
-	background-color: var(--paper);
-	font-weight: 500;
-	font-size: 1rem;
-	line-height: 1.2;
-}
-
-.original {
-	grid-area: original;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	min-block-size: 4.3rem;
-	padding-inline: var(--pad);
-	background-color: var(--white);
-	font-family: var(--font-tb);
-	font-size: 1rem;
-	text-transform: uppercase;
-}
-
-.original span {
-	font-size: 1.5rem;
-}
-
-.original:hover {
-	color: var(--red);
 }
 
 /* ---------- footer ---------- */
@@ -205,7 +167,6 @@ body > footer {
 	grid-template-areas:
 		"credit credit"
 		"logo top";
-	font-weight: 500;
 }
 
 body > footer p {
@@ -242,15 +203,49 @@ body > footer p {
 	background-color: var(--red);
 	color: var(--white);
 	font-family: var(--font-tb);
-	font-size: 1.3rem;
+	font-size: 1.2rem;
 	text-transform: uppercase;
 }
 
-/* grid for three essays, landing page skips these */
+/* =========================================
+   for 3 essays only
+   ========================================= */
 
-/* An empty box between the article's title block and text start.
-   It's article::before, placed in row 2 (right under the title block).
-   The sections fill rows 3, 4, 5… by themselves. */
+/* info and "Read original article" in essay pages */
+
+.byline {
+	grid-area: byline;
+	margin: 0;
+	padding: 1.5rem var(--pad);
+	background-color: var(--paper);
+	font-weight: 500;
+	font-size: 1rem;
+	line-height: 1.2;
+}
+
+.original {
+	grid-area: original;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	min-block-size: 4.3rem;
+	padding-inline: var(--pad);
+	background-color: var(--white);
+	font-family: var(--font-tb);
+	font-size: 1rem;
+	text-transform: uppercase;
+}
+
+.original span {
+	font-size: 1.5rem;
+}
+
+.original:hover {
+	color: var(--red);
+}
+
+/* An empty box between the article's title block and text start.*/
+
 article > .article-header {
 	grid-row: 1;
 }
@@ -343,7 +338,7 @@ article::after {
 	padding: 1.5rem var(--pad);
 	background-color: var(--red);
 	color: var(--white);
-	font-family: var(--font-display);
+	font-family: var(--font-logo);
 	font-size: 1.9rem;
 	line-height: 1.1;
 	text-transform: uppercase;
@@ -391,6 +386,10 @@ article::after {
 /* ---------- Web ---------- */
 
 @media (width > 768px) {
+	:root {
+		--pad: 2rem;
+	}
+
 	body > header {
 		min-block-size: 4.5rem;
 	}

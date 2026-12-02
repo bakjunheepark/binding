@@ -14,7 +14,6 @@ h1 {
 	padding-inline: var(--pad);
 	background-color: var(--paper);
 	font-family: var(--font-display);
-	font-weight: 400;
 	font-size: clamp(4rem, 25vw, 6.3rem);
 	line-height: 1.1;
 	text-transform: uppercase;
@@ -48,15 +47,16 @@ main > nav { grid-area: nav; }
 .intro,
 .colophon {
 	display: grid;
-	grid-template-columns: 3.5rem minmax(0, 1fr);
+	grid-template-columns: 3.5rem 1fr;
 	column-gap: var(--line);
+	grid-template-areas: "label text";
 }
 
-/* the label column's background box */
+/* background of the box */
 .intro::before,
 .colophon::before {
 	content: "";
-	grid-area: 1 / 1;
+	grid-area: label;
 }
 
 .intro::before,
@@ -69,16 +69,15 @@ main > nav { grid-area: nav; }
 	background-color: var(--card-2);
 }
 
-/* the label sits on top of that box, turned sideways */
+/* the label turned sideways */
+
 .intro h2,
 .colophon h2 {
-	grid-area: 1 / 1;
+	grid-area: label;
 	justify-self: center;
 	align-self: center;
-	margin: 0;
 	rotate: -90deg;
 	font-family: var(--font-display);
-	font-weight: 400;
 	font-size: 1.3rem;
 	line-height: 1;
 	text-transform: uppercase;
@@ -86,9 +85,9 @@ main > nav { grid-area: nav; }
 
 .intro p,
 .colophon p {
-	margin: 0;
+	grid-area: text;
 	padding: 1.5rem var(--pad);
-	font-family: 'Inter', sans-serif;
+	font-family: var(--font-text);
 	font-size: 1.1rem;
 	line-height: 1.5;
 }
@@ -99,19 +98,17 @@ main > nav { grid-area: nav; }
 main > nav ol {
 	display: grid;
 	gap: var(--line);
-	margin: 0;
-	padding: 0;
-	list-style: none;
 }
 
-/* each list item is a small grid */
+/* each card is a small grid */
+
 main > nav li {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr);
+	grid-template-columns: 1fr;
 	gap: var(--line);
 }
 
-/* articles and +:
+/* cards and plus:
    on mobile it stacks & on web it sits together */
 
 main > nav li:nth-child(1)::after,
@@ -139,7 +136,6 @@ main > nav a {
 .grid {
 	display: flex;
 	justify-content: space-between;
-	margin: 0;
 	font-weight: 700;
 	font-size: 1.3rem;
 	line-height: 1;
@@ -155,8 +151,6 @@ main > nav a {
 }
 
 .grid-body p {
-	margin: 0;
-	font-weight: 500;
 	font-size: 1.1rem;
 }
 
@@ -213,25 +207,17 @@ main > nav a {
 
 /* ---------- Footer: landing extras ---------- */
 
-/* landing, mobile: credit on top */
-body > footer {
-	grid-template-areas:
-		"credit credit"
-		"logo   top";
-}
-
 .footer-credit {
-	padding-inline-end: 4rem; /* room for the year */
+	padding-inline-end: 4rem;
 	text-transform: uppercase;
 }
 
 .footer-year {
-	grid-area: credit;
-	justify-self: end;
 	align-self: end;
-	padding: 1.1rem var(--pad);
+	justify-self: end;
+	grid-area: credit;
+	padding: 1.1rem;
 	font-size: 1rem;
-	line-height: 1.5;
 }
 
 
