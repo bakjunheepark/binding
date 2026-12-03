@@ -213,7 +213,7 @@ body > footer p {
 
 /* info and "Read original article" in essay pages */
 
-.article-header {
+.title-area {
 	display: grid;
 	gap: var(--line);
 	grid-template-areas:
@@ -255,7 +255,7 @@ body > footer p {
 /* An empty box between the article's title block and text start.
 	grid-row because else empty row would go on top */
 
-article > .article-header {
+article > .title-area {
 	grid-row: 1;
 }
 
@@ -381,7 +381,7 @@ article::after {
 		--pad: 2rem;
 	}
 
-	.article-header {
+	.title-area {
 		grid-template-columns: 7fr 5fr;
 		grid-template-areas:
 			"title modules"
