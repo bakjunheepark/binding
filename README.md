@@ -1,7 +1,30 @@
 # Binding
 
-Binding reads three essays on the typographic grid side by side: Anthony Froshaug's *Typography is a Grid* (1967), Richard Hollis's *The Modernist Grid* (2004), and Rob Giampietro's *Unbuilding* (2012). Together they trace the grid from its origins in metal type, through its systematisation in Modernist design, to its loosening on the responsive web. Each essay is set on its own variation of one shared grid system, built from HTML and CSS only and set entirely in Satoshi.
+Binding brings together three essays on the typographic grid. Each essay is set on its own variation of one shared grid system, built from HTML and CSS only.
 
-The pages share a common structure of thin-ruled boxes, red pull quotes and a title-block footer, while each title and its details respond to its text: stepped black blocks for Froshaug, rectangle studies for Hollis, and dashed blank squares marking what Giampietro's talk removes or leaves unbuilt. The landing page arranges the three essays as a grid system, with an Intro and Colophon that opens.
+- **01 · [Typography is a Grid](typo.is.grid/)**: Anthony Froshaug, 1967. The title is set as metal sorts, one letter per block.
+- **02 · [The Modernist Grid](modernist.grid/)**: Richard Hollis, 2004. Small grid studies drawn with coloured cells.
+- **03 · [Unbuilding](unbuilding/)**: Rob Giampietro, 2012. The grid comes apart into dashed, empty boxes.
 
-Designed and coded by Jun Park for *Typography & Interaction*, 2026–2027.
+
+## System
+
+- **Lines:** the page background is ink, and the gaps between boxes show through as the grid lines.
+- **Type and space:** set in `:root` in `common.css`: three text sizes (`--text-s/m/l`), one padding (`--pad`) and one line (`--line`). Other sizes are mostly steps of these.
+- **HTML holds only the text:** quotation marks, + boxes and square symbols come from CSS. One image (the *unbuilt* GIF) and one inline SVG (the logo).
+
+
+## Accessibility
+
+- **Hover and focus:** links respond the same way to a mouse and a keyboard. Each boxes fill red, and TOP top button turns black. Any other link is framed by a red line inside its box.
+- **Contrast:** grey text turns dark with `prefers-contrast`.
+- **Motion:** the GIF is replaced by a still word with `prefers-reduced-motion`.
+
+## Credits
+
+Designed and coded by Jun Park for [Typography & Interaction](https://typography-interaction-2627.github.io/), Parsons School of Design, 2026. 
+
+Typefaces: Anton, Bebas Neue, Archivo, Noto Sans Symbols 2 and Erode.
+
+Code was written with help from Claude () used to explain CSS concepts, debug layout issues and review code against the course lessons.
+ 
