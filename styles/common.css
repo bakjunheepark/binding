@@ -278,7 +278,6 @@ body > footer {
 	justify-content: space-between;
 	align-items: center;
 	padding: var(--pad);
-	padding-inline: var(--pad);
 	background-color: var(--white);
 	font-family: var(--font-tb);
 	font-size: var(--text-s);
@@ -311,7 +310,7 @@ article {
 		background-color: var(--paper);
 	}
 
-	/* the band at the end, before the footer: half */
+	/* the band at the end, before the footer: a bit taller on mobile */
 	&::after {
 		content: "";
 		min-block-size: calc(var(--band) * 1.3);
@@ -463,6 +462,10 @@ article {
 		span {
 			padding-block: calc(var(--pad) * 1.5);
 		}
+	}
+	/* web: the end band matches the top band */
+	article::after {
+		min-block-size: var(--band);
 	}
 
 	/* footer: [ binding ] [ credit ------ ] [ top ] */

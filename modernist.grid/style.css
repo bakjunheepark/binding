@@ -111,8 +111,8 @@
 /* ---------- Footer ---------- */
 
 .footer-credit > br {
-		display: none;
-	}
+	display: none;
+}
 
 
 /* =========================================
@@ -187,11 +187,16 @@
 
 	.tatami {
 		grid-template-columns: repeat(4, 1fr);   /* the groups share the full width */
-		column-gap: calc(var(--pad) * 2);         /* clearly separates the two mats */
+		column-gap: calc(var(--pad) * 2);         /* clearly separates the mats */
 		padding: var(--pad) calc(var(--pad) * 1.5);
 
 		.two {
 			gap: calc(var(--line) * 4);           /* the same gap both ways */
+
+			/* show mats 3 and 4 again on web */
+			&:nth-child(n + 3) {
+				display: grid;
+			}
 		}
 	}
 
