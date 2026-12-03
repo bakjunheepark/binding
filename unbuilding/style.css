@@ -166,7 +166,7 @@ blockquote.statement {
 	background-color: var(--paper);
 	list-style: none;
 	font-family: 'Roboto Flex', sans-serif;
-	font-size: 2.8rem;
+	font-size: min(2.8rem, 11vw);
 	line-height: 1.1;
 }
 
@@ -321,22 +321,6 @@ blockquote.statement {
 		border-width: 2px;
 	}
 
-	.info {
-		padding: 2rem;
-		font-size: 1.3rem;
-	}
-
-	.original {
-		min-block-size: 5.3rem;
-		padding-inline: 2.4rem;
-		font-size: 1.1rem;
-	}
-
-	.original span {
-		font-size: 1.8rem;
-	}
-
-
 	/* ---------- Headings ---------- */
 
 	.section-heading.sub span:first-child {
@@ -347,10 +331,16 @@ blockquote.statement {
 	/* ---------- Text rows: [ side ] [ text ] [ notes ] ---------- */
 
 	.text-row::before,
-	.text-row::after,
-	.statement-row::after {
+	.text-row::after {
 		content: "";
 		background-color: var(--white);
+	}
+
+	/* big words and fixed-size boxes may not push the text column wider,
+	   so these rows line up with the text rows */
+	.blank,
+	.strategies {
+		min-inline-size: 0;
 	}
 
 	/* ---------- illustrations ---------- */
@@ -374,6 +364,7 @@ blockquote.statement {
 	}
 
 	.photo span {
+		flex-grow: 0;
 		flex-basis: auto;
 		inline-size: 6.3rem;
 	}
@@ -395,7 +386,7 @@ blockquote.statement {
 
 	.strategies {
 		padding: 2.3rem 2.3rem 2.8rem;
-		font-size: 5.1rem;
+		font-size: min(5.1rem, 5vw);   /* shrinks with the screen so the words fit */
 	}
 
 	.questions {

@@ -54,15 +54,15 @@
 .diagram .ink { background-color: var(--ink); }
 .diagram .red { background-color: var(--red); }
 
-.diagram .wide { grid-column: span 2; }
-.diagram .tall { grid-row: span 2; }
+.diagram .wide { grid-column-end: span 2; }
+.diagram .tall { grid-row-end: span 2; }
 
 .diagram .big {
-	grid-column: span 2;
-	grid-row: span 2;
+	grid-column-end: span 2;
+	grid-row-end: span 2;
 }
 
-/* tatami: 2 × 2 (web only), 4 × 4 */
+/* tatami: 2 × 2 (web only) */
 .tatami .two {
 	display: none;
 }
@@ -128,27 +128,10 @@
 		aspect-ratio: auto;
 	}
 
-	.hero-modules span:nth-child(4) {
-		outline: none;
-	}
 
-	.byline {
-		padding: 2rem;
-		font-size: 1.3rem;
-	}
-
-	.original {
-		min-block-size: 5.3rem;
-		padding-inline: 2.4rem;
-		font-size: 1.1rem;
-	}
-
-	.original span {
-		font-size: 1.8rem;
-	}
-
-
-	/* ---------- Sections ---------- */
+	/* ---------- Sections ----------
+	   no gaps between rows, so the paper side columns run down unbroken;
+	   the few lines across are a 1-line margin instead */
 
 	article > section {
 		row-gap: 0;
@@ -162,9 +145,8 @@
 		margin-block-start: var(--line);
 	}
 
-	/* rows put 1px lines between their boxes */
+	/* rows put lines between their boxes */
 	.text-row,
-	.statement-row,
 	.figure-row {
 		column-gap: var(--line);
 	}
@@ -174,44 +156,9 @@
 
 	.text-row::before,
 	.text-row::after,
-	.statement-row::before,
-	.statement-row::after,
 	.figure-row::before {
 		content: "";
 		background-color: var(--paper);
-	}
-
-	/* default has no side box */
-	.statement-row::before {
-		content: none;
-	}
-
-	.statement-row.inset {
-		grid-template-columns: 1fr 6fr;
-	}
-
-	.statement-row.inset::before {
-		content: "";
-	}
-
-	.statement-row.inset::after {
-		content: none;
-	}
-
-	.statement-row.inset .statement {
-		padding: 2.9rem 18.5rem 2.9rem 2.6rem;
-	}
-
-	.statement-row.narrow {
-		grid-template-columns: 1fr 4fr 2fr;
-	}
-
-	.statement-row.narrow::before {
-		content: "";
-	}
-
-	.statement-row.narrow .statement {
-		padding: 1.8rem 2rem 1.8rem 3rem;
 	}
 
 
@@ -219,7 +166,7 @@
 
 	.figure-row {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 6fr);
+		grid-template-columns: 1fr 6fr;
 		background-color: transparent;
 	}
 
@@ -232,7 +179,7 @@
 
 	.tatami {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(2, 1fr);
 		column-gap: 3.2rem;
 		padding: 2.6rem 3.2rem;
 	}
@@ -241,10 +188,6 @@
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
 		gap: 0.6rem 0.8rem;
-	}
-
-	.tatami span {
-		aspect-ratio: 254 / 254;
 	}
 
 	/* bayer 5 grid */
@@ -270,3 +213,4 @@
 	.footer-credit {
 		color: var(--ink);
 	}
+}

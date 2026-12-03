@@ -2,19 +2,13 @@
    Css for 'Typography is a Grid'
    ========================================= */
 
-
-/* red + signs */
-.plus {
-	color: var(--red);
+/* mobile: no squares row (they're hidden), so no double line */
+.article-header {
+	grid-template-areas:
+		"title"
+		"info"
+		"original";
 }
-
-/* statements are red on white (common.css makes them white on ink) */
-.statement {
-	background-color: var(--white);
-	color: var(--red);
-	font-family: var(--font-tb);
-}
-
 
 /* ---------- Title ---------- */
 
@@ -86,6 +80,7 @@
 
 .modules span {
 	inline-size: 3rem;
+	aspect-ratio: 1;
 	border: var(--line) solid var(--ink);
 }
 
@@ -109,14 +104,13 @@
 
 	/* ---------- Title ----------
 	   [ title ] [ squares  ]
-	   [ title ] [ info   ]
+	   [ title ] [ info     ]
 	   [ title ] [ original ] */
 
 	.article-header {
-		grid-template-columns: 7fr 5fr;
 		grid-template-rows: 1fr auto auto; /* extra height goes to the squares */
 		grid-template-areas:
-			"title squares"
+			"title modules"
 			"title info"
 			"title original";
 	}
@@ -130,7 +124,7 @@
 
 	/* 2 × 2 checkerboard */
 	.hero-squares {
-		grid-area: squares;
+		grid-area: modules;
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
 		grid-template-rows: repeat(2, 1fr);
@@ -146,21 +140,6 @@
 		background-color: var(--ink);
 	}
 
-	.info {
-		padding: 1.8rem var(--pad);
-		font-size: 1.3rem;
-	}
-
-	.original {
-		min-block-size: 5.3rem;
-		padding-inline: 2.4rem;
-		font-size: 1.1rem;
-	}
-
-	.original span {
-		font-size: 1.8rem;
-	}
-
 
 	/* ---------- Text rows: [ side ] [ text ] [ notes ] ---------- */
 
@@ -170,15 +149,6 @@
 		content: "";
 		background-color: var(--white);
 	}
-
-
-	/* ---------- Statement rows: [ statement ] [ empty ] ---------- */
-
-	.statement-row::after {
-		content: "";
-		background-color: var(--white);
-	}
-
 
 	/* ---------- Modules: 9 squares ---------- */
 

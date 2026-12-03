@@ -21,7 +21,6 @@
 	--line: 0.13rem; /* the grid lines */
 
 	--pad: 1.3rem;   /* inside every box */
-	--space: 1.5rem;
 }
 
 @font-face {
@@ -113,9 +112,10 @@ body > header > a {
 
 /* the plus logo: sized in em so it grows with the word */
 
-body > header > a img {
+body > header > a svg {
 	display: block;
 	inline-size: 0.7em;
+	fill: currentColor;
 }
 
 body > header ol { /* 1,2,3 */
@@ -321,17 +321,11 @@ article::after {
 
 /* Statement band: white on ink default */
 
-.statement {
-	padding: 2rem var(--pad);
-	background-color: var(--ink);
-	color: var(--white);
-	font-family: var(--font-text);
-	font-size: 1.4rem;
-	line-height: 1.4;
-}
-
-.statement strong {
+.body-text .statement {
+	color: var(--red);
 	font-family: var(--font-tb);
+	font-size: 1.2em;
+	line-height: 1.4;
 }
 
 /* quote: red by default */
@@ -450,11 +444,6 @@ article::after {
 		grid-column-end: span 2;
 	}
 
-	.statement-row {
-		display: grid;
-		grid-template-columns: 5fr 2fr;
-		column-gap: var(--line);
-	}
 
 	/* text overall */
 
@@ -465,12 +454,6 @@ article::after {
 	article::after {
 		min-block-size: 6rem;
 	}
-
-	/* ---------- Statement rows ----------
-	   default: [ statement --------- ] [ notes ]
-	   .inset:  [ side ] [ statement ------------ ]
-	   .narrow: [ side ] [ statement ] [ notes ] */
-
 
 	.section-heading {
 		grid-template-columns: 1fr 6fr;
@@ -492,19 +475,10 @@ article::after {
 		font-size: 1.3rem;
 	}
 
-	.statement {
-		padding: 2rem 2rem;
-		font-size: 2rem;
-	}
-
 	.pull-quote {
 		padding: 2.5rem;
 		font-size: 3.8rem;
 		line-height: 1.1;
-	}
-
-	.quote-row .plus {
-		font-size: 11rem;
 	}
 
 	/* footer: [ binding] [ credit ------ ] [ top ] */
