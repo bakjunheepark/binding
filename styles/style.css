@@ -160,43 +160,28 @@ main > nav a {
 /* ----------grid illustrations ---------- */
 
 /* the squares are emoticon added by pseudo */
-
 .squares::before {
 	display: block;
 	padding-inline-start: 0.2em;   /* same as letter-spacing, keeps the row centred */
-	font-size: 5rem;
+	font-family: 'Noto Symbols', sans-serif;
+	font-size: min(5rem, 19vw);
 	line-height: 1;
-	letter-spacing: 0.2em;   /* space between the squares */
+	letter-spacing: 0.2em;         /* space between the squares */
 	text-align: center;
 	color: var(--ink);
+	translate: 0 0.14em;
 }
 
 /* 01: four black squares */
 main > nav li:nth-child(1) .squares::before {
 	content: "■■■■";
 	letter-spacing: 0.03em;
-	font-size: min(8rem, 30vw);
-	padding-inline-start: 0.05em;  /* same as letter-spacing, keeps the row centred */
+	padding-inline-start: 0.03em;  /* same as letter-spacing */
 }
 
-/* 03: unbuilding */
-main > nav li:nth-child(3) .squares {
-	text-align: center;
-}
-
+/* 03: built → unbuilt */
 main > nav li:nth-child(3) .squares::before {
-	content: "▣■□";
-	display: inline;
-}
-
-/* ⬚ comes from a different font and draws bigger, so it's scaled down to match */
-main > nav li:nth-child(3) .squares::after {
-	content: "⬚";
-	font-size: 3.7rem;
-	line-height: 1;
-	color: var(--ink);
-	display: inline-block; /* lets translate move it */
-	translate: 0 -0.15em;
+	content: "■▣□⬚";
 }
 
 /* the modernist grid (4 squares make 1 square) */

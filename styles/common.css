@@ -51,6 +51,13 @@
 	font-display: swap;
 }
 
+@font-face {
+	font-family: 'Noto Symbols';
+	src: url('../fonts/NotoSansSymbols2-Regular.ttf') format('truetype');
+	font-weight: 600;
+	font-display: swap;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -96,6 +103,7 @@ body > header {
 	column-gap: var(--line);
 	min-block-size: 4rem;
 	padding-block-end: var(--line); /* lining */
+	margin-block-end: calc(var(--line) * -1);  /* negative */
 	background-color: var(--ink);
 }
 

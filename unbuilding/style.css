@@ -2,6 +2,12 @@
    CSS for 'Unbuilding'
    ========================================= */
 
+@font-face {
+	font-family: 'Erode';
+	src: url('../fonts/Erode-Variable.ttf') format('truetype');
+	font-weight: 300;
+	font-display: swap;
+}
 
 /* this article is set on paper */
 
@@ -13,7 +19,7 @@
 /* sub-sections smaller number */
 
 .section-heading.sub span:first-child {
-	font-size: rem;
+	font-size: 2.5rem;
 }
 
 /* quotations set as statements */
@@ -55,6 +61,7 @@ blockquote.statement {
 }
 
 /* grid illustration: 1 row on mobile, 2 × 2 on web */
+
 .hero-modules {
 	grid-area: modules;
 	display: grid;
@@ -62,43 +69,27 @@ blockquote.statement {
 	grid-template-columns: repeat(4, 1fr);
 }
 
+/* each tile: paper, with one character centred in it */
 .hero-modules span {
 	display: grid;
 	justify-items: center;
 	align-items: center;
 	aspect-ratio: 1;
 	background-color: var(--paper);
+	color: var(--ink);
+	font-family: 'Noto Symbols';
+	font-size: 4rem;
+	line-height: 1;
 }
 
-/* the square inside each box */
+/* built → unbuilt */
+.hero-modules span:nth-child(1)::before { content: "■"; }
+.hero-modules span:nth-child(2)::before { content: "▣"; }
+.hero-modules span:nth-child(3)::before { content: "□"; }
+.hero-modules span:nth-child(4)::before { content: "⬚"; }
+
 .hero-modules span::before {
-	content: "";
-	grid-area: 1 / 1;
-	inline-size: 60%;
-	aspect-ratio: 1;
-	background-color: var(--ink);
-}
-
-/* 2: thick lined */
-
-.hero-modules span:nth-child(2)::after {
-	content: "";
-	grid-area: 1 / 1;
-	inline-size: 30%;
-	aspect-ratio: 1;
-	background-color: var(--paper);
-}
-
-/* 3: only the outline */
-.hero-modules span:nth-child(3)::before {
-	border: var(--line) solid var(--ink);
-	background-color: transparent;
-}
-
-/* 4: a dashed outline */
-.hero-modules span:nth-child(4)::before {
-	border: var(--line) dashed var(--ink);
-	background-color: transparent;
+	translate: 0 0.14em;
 }
 
 /* ---------- inbetween text illustrations ---------- */
@@ -111,7 +102,7 @@ blockquote.statement {
 }
 
 .blank span {
-	border: 2px dashed var(--red);
+	border: var(--line) dashed var(--red);
 }
 
 /* 02 */
@@ -124,14 +115,14 @@ blockquote.statement {
 .pair span {
 	flex-grow: 1;
 	flex-basis: 0;
-	aspect-ratio: 304 / 296;
+	aspect-ratio: 1;
 }
 
 /* 05 */
 .photo span {
 	flex-grow: 1;
 	flex-basis: 0;
-	aspect-ratio: 54 / 54;
+	aspect-ratio: 1;
 }
 
 /* 06 */
@@ -159,15 +150,12 @@ blockquote.statement {
 .strategies {
 	display: flex;
 	flex-direction: column;
-	align-items: flex-start;
 	row-gap: 0.2em;
 	margin: 0;
-	padding: 1.3rem 1.3rem 1.5rem;
+	padding: 2rem 1.3rem 1.5rem;
 	background-color: var(--paper);
-	list-style: none;
-	font-family: 'Roboto Flex', sans-serif;
+	font-family: var(--font-tb);
 	font-size: min(2.8rem, 11vw);
-	line-height: 1.1;
 }
 
 .strategies li span {
@@ -175,21 +163,20 @@ blockquote.statement {
 }
 
 .appropriation {
-	font-family: 'Instrument Serif', serif;
+	font-family: 'Erode', serif;
 	font-style: italic;
-	font-size: 1.1em;
+	font-size: 1em;
 }
 
 /* chance */
-.chance span:nth-child(1) { font-weight: 900; }
-.chance span:nth-child(2) { font-weight: 100; }
-.chance span:nth-child(3) { font-weight: 1000; color: var(--red); }
-.chance span:nth-child(4) { font-weight: 300; }
-.chance span:nth-child(5) { font-weight: 700; }
-.chance span:nth-child(6) { font-weight: 200; }
+.chance span:nth-child(1) { font-family: var(--font-display); }
+.chance span:nth-child(3) { color: var(--red); }
+.chance span:nth-child(4) { font-family: var(--font-text); }
+.chance span:nth-child(6) { font-family: var(--font-logo); }
 
 .negation {
-	opacity: 0.5;
+	font-family: var(--font-text);
+	color: var(--card-2);
 }
 
 .removal {
@@ -221,7 +208,7 @@ blockquote.statement {
 
 .speculation span:first-child {
 	font-style: italic;
-	opacity: 0.6;
+	color: var(--card-3);
 }
 
 .speculation span:last-child {
@@ -257,7 +244,7 @@ blockquote.statement {
 .comedy span {
 	margin-block: 0.3em;
 	color: var(--red);
-	rotate: -7deg;
+	rotate: -5deg;
 }
 
 
@@ -266,22 +253,25 @@ blockquote.statement {
 .questions {
 	display: flex;
 	flex-direction: column;
-	row-gap: 0.2em;
+	row-gap: 0.5em;
 	margin: 0;
 	padding: 0;
 	list-style: none;
-	color: hsla(0, 0%, 7%, 0.5);
-	font-family: 'Roboto Flex', sans-serif;
-	font-size: 1.3rem;
+	color: var(--card-1);
+	font-family: var(--font-tb);
+	font-size: 1.5rem;
 	line-height: 1.5;
 }
 
 .questions strong {
-	color: var(--ink);
+	color: var(--card-3);
 }
 
 .questions strong:last-of-type {
-	color: var(--red);
+	color: var(--card-3);
+	text-decoration: underline;
+	text-decoration-style: dashed;
+	text-decoration-color: var(--red);
 }
 
 
@@ -293,7 +283,7 @@ blockquote.statement {
 
 	/* ---------- Title ---------- */
 
-	.article-header h1 {
+	.title-area h1 {
 		justify-content: flex-end;
 		padding: 2rem 2.5rem 8.1rem;
 		font-size: clamp(7rem, 13.9vw, 12.5rem);
@@ -301,24 +291,12 @@ blockquote.statement {
 
 	.hero-modules {
 		grid-template-columns: repeat(2, 1fr);
-		grid-auto-rows: 15.5rem;
+		grid-auto-rows: 15rem;
 	}
 
 	.hero-modules span {
 		aspect-ratio: auto;
-	}
-
-	.hero-modules span::before {
-		inline-size: 64%;
-	}
-
-	.hero-modules span:nth-child(2)::after {
-		inline-size: 27%;
-	}
-
-	.hero-modules span:nth-child(3)::before,
-	.hero-modules span:nth-child(4)::before {
-		border-width: 2px;
+		font-size: min(14rem, 17vw);
 	}
 
 	/* ---------- Headings ---------- */
@@ -328,19 +306,12 @@ blockquote.statement {
 	}
 
 
-	/* ---------- Text rows: [ side ] [ text ] [ notes ] ---------- */
+	/* ---------- Text rows: [ side ] [ text ] [ side ] ---------- */
 
 	.text-row::before,
 	.text-row::after {
 		content: "";
 		background-color: var(--white);
-	}
-
-	/* big words and fixed-size boxes may not push the text column wider,
-	   so these rows line up with the text rows */
-	.blank,
-	.strategies {
-		min-inline-size: 0;
 	}
 
 	/* ---------- illustrations ---------- */
@@ -351,7 +322,7 @@ blockquote.statement {
 	}
 
 	.blank span {
-		border-width: 3px;
+		border-width: var(--line);
 	}
 
 	.window span {
