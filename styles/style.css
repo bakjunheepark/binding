@@ -50,90 +50,123 @@ main > nav { grid-area: nav; }
 	grid-template-columns: 3.5rem 1fr;
 	column-gap: var(--line);
 	grid-template-areas: "label text";
+
+	/* background of the label box */
+	&::before {
+		content: "";
+		grid-area: label;
+	}
+
+	/* the label turned sideways */
+	h2 {
+		grid-area: label;
+		justify-self: center;
+		align-self: center;
+		rotate: -90deg;
+		font-family: var(--font-display);
+		font-size: calc(var(--text-s) * 1.5);
+		line-height: 1;
+		text-transform: uppercase;
+	}
+
+	p {
+		grid-area: text;
+		padding: var(--pad);
+		font-family: var(--font-text);
+		font-size: var(--text-s);
+		line-height: 1.5;
+	}
 }
 
-/* background of the box */
-.intro::before,
-.colophon::before {
-	content: "";
-	grid-area: label;
+.intro {
+	&::before,
+	p {
+		background-color: var(--white);
+	}
 }
 
-.intro::before,
-.intro p {
-	background-color: var(--white);
-}
-
-.colophon::before,
-.colophon p {
-	background-color: var(--card-2);
-}
-
-/* the label turned sideways */
-
-.intro h2,
-.colophon h2 {
-	grid-area: label;
-	justify-self: center;
-	align-self: center;
-	rotate: -90deg;
-	font-family: var(--font-display);
-	font-size: calc(var(--text-s) * 1.5);
-	line-height: 1;
-	text-transform: uppercase;
-}
-
-.intro p,
-.colophon p {
-	grid-area: text;
-	padding: var(--pad);
-	font-family: var(--font-text);
-	font-size: var(--text-s);
-	line-height: 1.5;
+.colophon {
+	&::before,
+	p {
+		background-color: var(--card-2);
+	}
 }
 
 
 /* ---------- 3 Readings ---------- */
 
-main > nav ol {
-	display: grid;
-	gap: var(--line);
+main > nav {
+
+	ol {
+		display: grid;
+		gap: var(--line);
+	}
+
+	/* each card is a small grid */
+	li {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--line);
+
+		/* cards and plus:
+		   on mobile it stacks & on web it sits together */
+		&:nth-child(1)::after,
+		&:nth-child(2)::after {
+			content: "";
+			min-block-size: 7.5rem;
+			background-color: var(--paper);
+			background-image: url("../images/plus.svg");
+			background-size: 3.5rem;
+			background-position: center;
+			background-repeat: no-repeat;
+		}
+
+		/* 01: four black squares */
+		&:nth-child(1) .squares::before {
+			content: "■■■■";
+			letter-spacing: 0.03em;
+			padding-inline-start: 0.03em;  /* same as letter-spacing */
+		}
+
+		/* 03: built → unbuilt */
+		&:nth-child(3) .squares::before {
+			content: "■▣□⬚";
+		}
+	}
+
+	/* the red card */
+	a {
+		display: flex;
+		flex-direction: column;
+		row-gap: calc(var(--pad) * 1.5);
+		padding: var(--pad);
+		background-color: var(--red);
+		color: var(--white);
+
+		/* ACCESSIBILITY: the focus line turns white on the red card */
+		&:focus-visible {
+			outline-color: var(--white);
+		}
+	}
 }
 
-/* each card is a small grid */
+.grid-body {
 
-main > nav li {
-	display: grid;
-	grid-template-columns: 1fr;
-	gap: var(--line);
-}
+	br {
+		display: none;
+	}
 
-/* cards and plus:
-   on mobile it stacks & on web it sits together */
+	h2 {
+		margin: 0 0 calc(var(--pad) * 0.5);
+		font-family: var(--font-display);
+		font-size: var(--text-l);
+		line-height: 1.1;
+		text-transform: uppercase;
+	}
 
-main > nav li:nth-child(1)::after,
-main > nav li:nth-child(2)::after {
-	content: "";
-	min-block-size: 7.5rem;
-	background-color: var(--paper);
-	background-image: url("../images/plus.svg");
-	background-size: 3.5rem;
-	background-position: center;
-	background-repeat: no-repeat;
-}
-
-/* the red card */
-main > nav a {
-	display: flex;
-	flex-direction: column;
-	row-gap: calc(var(--pad) * 1.5);
-	padding: var(--pad);
-	background-color: var(--red);
-	color: var(--white);
-}
-
-.grid-body br {
-	display: none;
+	p {
+		font-size: var(--text-s);
+	}
 }
 
 /* number + year */
@@ -142,18 +175,6 @@ main > nav a {
 	justify-content: space-between;
 	font-size: var(--text-s);
 	line-height: 1;
-}
-
-.grid-body h2 {
-	margin: 0 0 calc(var(--pad) * 0.5);
-	font-family: var(--font-display);
-	font-size: var(--text-l);
-	line-height: 1.1;
-	text-transform: uppercase;
-}
-
-.grid-body p {
-	font-size: var(--text-s);
 }
 
 
@@ -172,34 +193,22 @@ main > nav a {
 	translate: 0 0.14em;
 }
 
-/* 01: four black squares */
-main > nav li:nth-child(1) .squares::before {
-	content: "■■■■";
-	letter-spacing: 0.03em;
-	padding-inline-start: 0.03em;  /* same as letter-spacing */
-}
-
-/* 03: built → unbuilt */
-main > nav li:nth-child(3) .squares::before {
-	content: "■▣□⬚";
-}
-
 /* the modernist grid (4 squares make 1 square) */
 .quarters {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
 	inline-size: 7.6rem;
 	margin-inline: auto; /* centred in the card */
-}
 
-.quarters span {
-	aspect-ratio: 1;
-	border: 0.1rem solid var(--ink);
-	background-color: var(--paper);
-}
+	span {
+		aspect-ratio: 1;
+		border: 0.1rem solid var(--ink);
+		background-color: var(--paper);
 
-.quarters span:nth-child(2) { background-color: var(--red); }
-.quarters span:nth-child(3) { background-color: var(--ink); }
+		&:nth-child(2) { background-color: var(--red); }
+		&:nth-child(3) { background-color: var(--ink); }
+	}
+}
 
 
 /* ---------- Footer: landing extras ---------- */
@@ -232,7 +241,7 @@ main > nav li:nth-child(3) .squares::before {
 
 	h1 {
 		padding-inline: calc(var(--pad) * 1.5);
-		font-size: clamp(6rem, 16vw, 12.5rem);
+		font-size: clamp(6rem, 15vw, 12.5rem);
 	}
 
 
@@ -243,46 +252,54 @@ main > nav li:nth-child(3) .squares::before {
 		grid-template-columns: 6rem 1fr;
 	}
 
-	.colophon p + p {
-		padding-block-start: 0;
+	.colophon {
+		p + p {
+			padding-block-start: 0;
+		}
 	}
+
 
 	/* ---------- Articles (3 columns, 2 rows) ---------- */
 
-	main > nav ol {
-		grid-template-columns: repeat(3, 1fr);
-		grid-template-areas:
-			"empty one one"
-			"two two three";
-	}
+	main > nav {
 
-	/* empty box */
-	main > nav ol::before {
-		content: "";
-		grid-area: empty;
-		background-color: var(--paper);
-	}
+		ol {
+			grid-template-columns: repeat(3, 1fr);
+			grid-template-areas:
+				"empty one one"
+				"two two three";
 
-	main > nav li:nth-child(1) { grid-area: one; }
-	main > nav li:nth-child(2) { grid-area: two; }
-	main > nav li:nth-child(3) { grid-area: three; }
+			/* empty box */
+			&::before {
+				content: "";
+				grid-area: empty;
+				background-color: var(--paper);
+			}
+		}
 
-	/* one and two: [ card ] [ + ] */
-	main > nav li:nth-child(1),
-	main > nav li:nth-child(2) {
-		grid-template-columns: repeat(2, 1fr);
-	}
+		li {
+			&:nth-child(1) { grid-area: one; }
+			&:nth-child(2) { grid-area: two; }
+			&:nth-child(3) { grid-area: three; }
 
-	/* bigger symbol on web */
-	main > nav li:nth-child(1)::after,
-	main > nav li:nth-child(2)::after {
-		background-size: 5.4rem;
-	}
+			/* one and two: [ card ] [ + ] */
+			&:nth-child(1),
+			&:nth-child(2) {
+				grid-template-columns: repeat(2, 1fr);
+			}
 
-	/* the red box */
-	main > nav a {
-		min-block-size: 24rem;
-		padding-block-end: calc(var(--pad) * 1.5);
+			/* bigger symbol on web */
+			&:nth-child(1)::after,
+			&:nth-child(2)::after {
+				background-size: 5.4rem;
+			}
+		}
+
+		/* the red box */
+		a {
+			min-block-size: 24rem;
+			padding-block-end: calc(var(--pad) * 1.5);
+		}
 	}
 
 	/* the drawing */
@@ -291,13 +308,17 @@ main > nav li:nth-child(3) .squares::before {
 		margin-block: auto;
 	}
 
-	.grid-body h2 {
-		font-size: clamp(3rem, 3.5vw, 4rem);
+	.grid-body {
+
+		h2 {
+			font-size: clamp(3rem, 3.5vw, 4rem);
+		}
+
+		br {
+			display: inline;
+		}
 	}
 
-	.grid-body br {
-		display: inline;
-	}
 
 	/* ---------- Footer ---------- */
 
@@ -307,13 +328,10 @@ main > nav li:nth-child(3) .squares::before {
 			"logo credit year top";
 		min-block-size: 5rem;     /*  height */
 	}
+
 	.footer-logo {
 		display: flex;
 		align-items: center;
-	}
-
-	.footer-credit br {
-		display: none;
 	}
 
 	.footer-credit {
@@ -322,6 +340,10 @@ main > nav li:nth-child(3) .squares::before {
 		align-items: center;
 		padding: 0 var(--pad);
 		font-size: calc(var(--text-s) * 0.75);
+
+		br {
+			display: none;
+		}
 	}
 
 	/* on web the year is a box of its own */
@@ -342,15 +364,11 @@ main > nav li:nth-child(3) .squares::before {
 	}
 }
 
+
 /* =========================================
-   ACCESSIBILITY
+   ACCESSIBILITY: prefers-reduced-motion
    ========================================= */
 
-main > nav a:focus-visible {
-	outline-color: var(--white);
-}
-
-/* ACCESSIBILITY: prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
 
 	.unbuilt {

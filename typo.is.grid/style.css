@@ -10,6 +10,7 @@
 		"original";
 }
 
+
 /* ---------- Title ---------- */
 
 .sorts {
@@ -24,40 +25,41 @@
 	font-size: 18.4vw;
 	line-height: 1;
 	text-transform: uppercase;
-}
 
-/* each letter on a black block */
-.sorts span {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	aspect-ratio: 7/8;
-	background-color: var(--ink);
-	color: var(--white);
-}
+	/* each letter on a black block */
+	span {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		aspect-ratio: 7/8;
+		background-color: var(--ink);
+		color: var(--white);
+	}
 
-/* "is" and "a" are open sorts: white block */
-.sorts .open {
-	border: var(--line) solid var(--ink);
-	background-color: var(--white);
-	color: var(--ink);
-}
+	/* "is" and "a" are open sorts: white block */
+	.open {
+		border: var(--line) solid var(--ink);
+		background-color: var(--white);
+		color: var(--ink);
+	}
 
-/* the spaces between words become + signs */
-.sorts .add {
-	background-color: transparent;
-	color: var(--ink);
-	font-family: var(--font-text);
-}
+	/* the spaces between words become + signs */
+	.add {
+		background-color: transparent;
+		color: var(--ink);
+		font-family: var(--font-text);
 
-.sorts .add::before {
-	content: "+";
+		&::before {
+			content: "+";
+		}
+	}
 }
 
 /* the 4 squares only show on web */
 .hero-squares {
 	display: none;
 }
+
 
 /* ---------- Quotes in ink here ---------- */
 
@@ -73,17 +75,17 @@
 	justify-content: space-between;
 	padding: var(--pad);
 	background-color: var(--white);
-}
 
-.modules span {
-	inline-size: 3rem;
-	aspect-ratio: 1;
-	border: var(--line) solid var(--ink);
-}
+	span {
+		inline-size: 3rem;
+		aspect-ratio: 1;
+		border: var(--line) solid var(--ink);
 
-/* 6 squares on mobile, 10 on web */
-.modules span:nth-child(n + 7) {
-	display: none;
+		/* 6 squares on mobile, 10 on web */
+		&:nth-child(n + 7) {
+			display: none;
+		}
+	}
 }
 
 
@@ -92,6 +94,7 @@
 .footer-credit {
 	background-color: var(--white);
 }
+
 
 /* =========================================
    Web
@@ -121,16 +124,17 @@
 		grid-template-columns: repeat(2, 1fr);
 		grid-template-rows: repeat(2, 1fr);
 		gap: var(--line);
+
+		span {
+			background-color: var(--white);
+
+			&:nth-child(1),
+			&:nth-child(4) {
+				background-color: var(--ink);
+			}
+		}
 	}
 
-	.hero-squares span {
-		background-color: var(--white);
-	}
-
-	.hero-squares span:nth-child(1),
-	.hero-squares span:nth-child(4) {
-		background-color: var(--ink);
-	}
 
 	/* ---------- Text rows: [ side ] [ text ] [ side ] ---------- */
 
@@ -141,18 +145,19 @@
 		background-color: var(--white);
 	}
 
+
 	/* ---------- Modules: 10 squares ---------- */
 
 	.modules {
 		justify-content: center;
 		column-gap: 2%; /* square gap 2% */
-	}
 
-	.modules span {
-		inline-size: 8%; /* square size 8% */
-	}
+		span {
+			inline-size: 8%; /* square size 8% */
 
-	.modules span:nth-child(n + 7) {
-		display: inline;
+			&:nth-child(n + 7) {
+				display: inline;
+			}
+		}
 	}
 }

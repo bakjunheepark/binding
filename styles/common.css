@@ -8,12 +8,15 @@
 	--paper: #f4f1ea;
 	--white: #ffffff;
 
-	/* ACCESSIBILITY: grey text gets dark (high contrast) */
+	/* ACCESSIBILITY: grey text gets dark */
 	--mute: #111111;
 
 	--card-1: #111111;
 	--card-2: #d1d1d1;
 	--card-3: #111111;
+
+	/* ACCESSIBILITY: hover is ink in high contrast */
+	--hover: var(--ink);
 
 	--font-display: 'Anton', sans-serif;
 	--font-text: 'Archivo-Regular', sans-serif;
@@ -47,6 +50,7 @@
 		--mute: #666666;
 		--card-1: #afafaf;
 		--card-3: #737373;
+		--hover: var(--red);
 	}
 }
 
@@ -95,20 +99,14 @@ html {
 
 body {
 	display: grid;
-	row-gap: var(--line);
+	gap: var(--line);
 	max-inline-size: 80rem;
 	margin-inline: auto;
-	padding: 0;
 	border: var(--line) solid var(--ink);
 	background-color: var(--ink);
 	color: var(--ink);
 	font-family: var(--font-text);
 	line-height: 1.5;
-}
-
-a {
-	color: inherit;
-	text-decoration: none;
 }
 
 /* stacks of boxes: the gaps between them create the lines */
@@ -118,7 +116,6 @@ article > section {
 	display: grid;
 	gap: var(--line);
 }
-
 
 /* ---------- nav ---------- */
 
@@ -133,69 +130,70 @@ body > header {
 	padding-block-end: var(--line);            /* lining */
 	margin-block-end: calc(var(--line) * -1);  /* negative: one line, not two */
 	background-color: var(--ink);
-}
 
-body > header > a {
-	display: flex;
-	align-items: center;
-	column-gap: 0.4em; /* space between the symbol and "Binding" */
-	padding-inline: var(--pad);
-	background-color: var(--white);
-	font-family: var(--font-logo);
-	font-size: calc(var(--text-s) * 1.5);
-	text-transform: uppercase;
-}
+	/* the logo */
+	& > a {
+		display: flex;
+		align-items: center;
+		column-gap: 0.4em; /* space between the symbol and "Binding" */
+		padding-inline: var(--pad);
+		background-color: var(--white);
+		font-family: var(--font-logo);
+		font-size: calc(var(--text-s) * 1.5);
+		text-transform: uppercase;
 
-/* the plus logo: sized in em so it grows with the word */
-
-body > header > a svg {
-	display: block;
-	inline-size: 0.7em;
-	fill: currentColor;
-}
-
-body > header ol { /* 1,2,3 */
-	display: grid;
-	grid-template-columns: repeat(3, 4rem);
-	column-gap: var(--line);
-	block-size: 100%;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-body > header li a {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	column-gap: 0.3em; /* space between "01" and the word */
-	block-size: 100%;
-	background-color: var(--white);
-	font-family: var(--font-tb);
-	font-size: calc(var(--text-s) * 0.75);
-	text-transform: uppercase;
-
-/* ACCESSIBILITY: keyboard focus looks like hover */
-	&:hover, &:focus-visible {
-		background-color: var(--red);
-		color: var(--white);
+		/* the plus logo: sized in em so it grows with the word */
+		svg {
+			display: block;
+			inline-size: 0.7em;
+			fill: var(--red);
+		}
 	}
-}
 
-/* the essay currently on */
-
-body > header li a.current {
-	background-color: var(--white);
-	color: var(--red);
-	&:hover, &:focus-visible {
-		background-color: var(--red);
-		color: var(--white);
+	ol { /* 1,2,3 */
+		display: grid;
+		grid-template-columns: repeat(3, 4rem);
+		column-gap: var(--line);
+		block-size: 100%;
 	}
-}
 
-/* only the numbers on mobile */
-body > header li span {
-	display: none;
+	li a {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		column-gap: 0.3em; /* space between "01" and the word */
+		block-size: 100%;
+		background-color: var(--white);
+		font-family: var(--font-tb);
+		font-size: calc(var(--text-s) * 0.75);
+		text-transform: uppercase;
+
+		&:hover {
+			background-color: var(--hover);
+			color: var(--white);
+		}
+
+		/* ACCESSIBILITY */
+		&:focus-visible {
+			background-color: var(--ink);
+			color: var(--white);
+		}
+
+		/* the essay currently on */
+		&.current {
+			color: var(--red);
+
+			&:hover,
+			&:focus-visible {
+				color: var(--white);
+			}
+		}
+	}
+
+	/* only the numbers on mobile */
+	li span {
+		display: none;
+	}
 }
 
 /* ---------- footer ---------- */
@@ -212,10 +210,6 @@ body > footer {
 		"logo top";
 }
 
-body > footer p {
-	margin: 0;
-}
-
 .footer-logo {
 	grid-area: logo;
 	display: flex;
@@ -225,7 +219,6 @@ body > footer p {
 	background-color: var(--white);
 	font-family: var(--font-logo);
 	font-size: calc(var(--text-s) * 2);
-	text-transform: uppercase;
 }
 
 .footer-credit {
@@ -244,14 +237,16 @@ body > footer p {
 	background-color: var(--red);
 	color: var(--white);
 	font-family: var(--font-tb);
-	font-size: var(--text-s);
+	font-size: calc(1.2*var(--text-s));
 	text-transform: uppercase;
 
-/* ACCESSIBILITY: keyboard focus looks like hover */
-	&:hover, &:focus-visible {
+	/* ACCESSIBILITY: keyboard focus looks like hover */
+	&:hover,
+	&:focus-visible {
 		background-color: var(--ink);
 	}
 }
+
 
 /* =========================================
    for 3 essays only
@@ -271,11 +266,9 @@ body > footer p {
 
 .info {
 	grid-area: info;
-	margin: 0;
 	padding: var(--pad);
 	background-color: var(--paper);
 	font-size: var(--text-s);
-	line-height: 1.2;
 }
 
 .original {
@@ -283,7 +276,7 @@ body > footer p {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	min-block-size: calc(var(--text-s) * 4);  /* grows with the type */
+	padding: var(--pad);
 	padding-inline: var(--pad);
 	background-color: var(--white);
 	font-family: var(--font-tb);
@@ -294,118 +287,116 @@ body > footer p {
 		font-size: 1.2em;  /* arrow: a bit bigger than the words */
 	}
 
-/* ACCESSIBILITY: keyboard focus looks like hover */
-	&:hover, &:focus-visible {
+	/* ACCESSIBILITY: keyboard focus looks like hover */
+	&:hover,
+	&:focus-visible {
 		color: var(--red);
 	}
 }
 
-/* An empty box between the article's title block and text start.
-	grid-row because else empty row would go on top */
+/* title block -> empty band -> the text -> empty band
+   assigned grid-row because else the empty band would go on top */
 
-article > .title-area {
-	grid-row: 1;
-}
+article {
 
-article::before {
-	content: "";
-	grid-row: 2;
-	min-block-size: var(--band);
-	background-color: var(--paper);
-}
+	& > .title-area {
+		grid-row: 1;
+	}
 
-/* the band at the end, before the footer: half */
-article::after {
-	content: "";
-	min-block-size: calc(var(--band) * 0.5);
-	background-color: var(--paper);
+	&::before {
+		content: "";
+		grid-row: 2;
+		min-block-size: var(--band);
+		background-color: var(--paper);
+	}
+
+	/* the band at the end, before the footer: half */
+	&::after {
+		content: "";
+		min-block-size: calc(var(--band) * 1.3);
+		background-color: var(--paper);
+	}
 }
 
 /* Numbered section heading */
 
 .section-heading {
 	display: grid;
-	grid-template-columns: 6rem 1fr;
+	grid-template-columns: 4rem 1fr;
 	column-gap: var(--line);
 	margin: 0;
 	font-family: var(--font-display);
-	font-weight: 400;
 	text-transform: uppercase;
-}
 
-.section-heading span {
-	display: flex;
-	align-items: center;
-	padding: var(--pad);
-	background-color: var(--white);
-	font-size: var(--text-l);
-	line-height: 1.1;
-}
+	span {
+		display: flex;
+		align-items: center;
+		padding: var(--pad);
+		background-color: var(--white);
+		font-size: calc(1.3*var(--text-m));
+		line-height: 1.1;
 
-.section-heading span:first-child {
-	justify-content: center;
-	padding-inline: calc(var(--pad) * 0.5);
+		/* the number */
+		&:first-child {
+			justify-content: center;
+			padding-inline: calc(var(--pad) * 0.5);
+		}
+	}
 }
 
 /* general text */
+
 .body-text {
 	display: flex;
 	flex-direction: column;
-	row-gap: 1.2em;  /* paragraph space follows the text size */
+	row-gap: var(--pad); /* between paragraphs */
 	padding: var(--pad);
 	background-color: var(--white);
 	font-size: var(--text-s);
-}
 
-.body-text p {
-	margin: 0;
-}
+	strong {
+		font-family: var(--font-tb);
+	}
 
-.body-text strong {
-	font-family: var(--font-tb);
-}
+	a {
+		color: var(--red);
+		text-decoration: underline;
+	}
 
-.body-text a {
-	color: var(--red);
-	text-decoration: underline;
-}
-
-/* statement: a key line inside the text, bigger and red */
-
-.body-text .statement {
-	margin: 0;
-	color: var(--red);
-	font-family: var(--font-tb);
-	font-size: 1.2em;
-	line-height: 1.4;
+	/* statement */
+	.statement {
+		color: var(--red);
+		font-family: var(--font-tb);
+		font-size: calc(var(--text-s) * 1.5);
+		line-height: 1.2;
+	}
 }
 
 /* quote: red by default */
 
 .pull-quote {
-	margin: 0;
-	padding: calc(var(--pad) * 1.5);
+	padding: var(--pad);
 	background-color: var(--red);
 	color: var(--white);
 	font-family: var(--font-logo);
 	font-size: var(--text-m);
 	line-height: 1.1;
-	text-transform: uppercase;
+
+	/* "" come from CSS */
+	p::before { content: open-quote; }
+	p::after  { content: close-quote; }
 }
 
-/* "" from blockquote come from CSS */
-.pull-quote p::before { content: open-quote; }
-.pull-quote p::after  { content: close-quote; }
-
 /* mobile: + box gets 1 part, quote gets 3 */
+
 .quote-row {
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
 	column-gap: var(--line);
-}
 
-.quote-row .pull-quote {
-	grid-column-end: span 3; /* 3 columns wide */
+	.pull-quote {
+		grid-column-end: span 3; /* 3 columns wide */
+	}
 }
 
 /* plus symbol */
@@ -414,21 +405,19 @@ article::after {
 	display: grid;
 	justify-items: center;
 	align-items: center;
-	min-block-size: 7.5rem;
 	background-color: var(--paper);
 
 	&::before {
 		content: "";
-		inline-size: 3.5rem;
+		inline-size: 3rem;
 		aspect-ratio: 1;
 		background-image: url("../images/plus.svg");
-		background-size: contain;
+		background-size: contain; /*to scale down*/
 	}
 }
 
-/* ---------- Web ----------
-   sizes and spacing already scale through :root,
-   so this is mostly layout */
+
+/* ---------- Web ---------- */
 
 @media (width > 768px) {
 
@@ -441,17 +430,18 @@ article::after {
 	}
 
 	/* sticky nav */
+	body > header {
 
-	body > header ol {
-		grid-template-columns: repeat(3, 14rem);
-	}
+		ol {
+			grid-template-columns: repeat(3, 14rem);
+		}
 
-	body > header li span {
-		display: inline;
+		li span {
+			display: inline;
+		}
 	}
 
 	/* web: 3 columns as the text rows */
-
 	.text-row {
 		display: grid;
 		grid-template-columns: 1fr 4fr 2fr;
@@ -460,27 +450,34 @@ article::after {
 
 	.quote-row {
 		grid-template-columns: 1fr 4fr 2fr;
-	}
 
-	.quote-row .pull-quote {
-		grid-column-end: span 2;
+		.pull-quote {
+			grid-column-end: span 2;
+		}
 	}
 
 	.section-heading {
 		grid-template-columns: 1fr 6fr;
-		min-block-size: 11rem;
+
+		span {
+			padding-block: calc(var(--pad) * 1.5);
+		}
 	}
 
 	/* footer: [ binding ] [ credit ------ ] [ top ] */
-
 	body > footer {
 		grid-template-columns: 1fr 2.3fr 0.7fr;
 		grid-template-areas: "logo credit top";
-		min-block-size: 5rem;
+	}
+
+	.footer-logo,
+	.footer-credit,
+	.footer-top {
+		padding-block: calc(0.7*var(--pad));
 	}
 
 	.footer-logo {
-		min-block-size: auto;
+		min-block-size: auto;  /* turns off the mobile 5rem */
 	}
 
 	.footer-credit {
@@ -488,6 +485,7 @@ article::after {
 		align-items: center;
 	}
 }
+
 
 /* =========================================
    ACCESSIBILITY: focus-visible
@@ -497,10 +495,4 @@ article::after {
 a:focus-visible {
 	outline: calc(var(--line) * 2) solid var(--red);
 	outline-offset: calc(var(--line) * -4);
-}
-
-/* on red boxes, the line turns white */
-
-.footer-top:focus-visible {
-	outline-color: var(--white);
 }
