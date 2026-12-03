@@ -26,5 +26,5 @@ Designed and coded by Jun Park for [Typography & Interaction](https://typography
 
 Typefaces: Anton, Bebas Neue, Archivo, Noto Sans Symbols 2 and Erode.
 
-Code was written with help from Claude () used to explain CSS concepts, debug layout issues and review code against the course lessons.
+Code was written with help from Claude Code for help understand CSS concepts, debug layout issues and review code with the course lessons.
  
