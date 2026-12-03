@@ -9,18 +9,33 @@
 	--white: #ffffff;
 	--mute: #666666;
 
-	--card-1: #afafaf; /* 01 type */
-	--card-2: #d1d1d1; /* 02 modernist */
-	--card-3: #737373; /* 03 unbuild */
+	--card-1: #afafaf;
+	--card-2: #d1d1d1;
+	--card-3: #737373;
 
 	--font-display: 'Anton', sans-serif;
 	--font-text: 'Archivo-Regular', sans-serif;
 	--font-logo: 'Bebas Neue', sans-serif;
 	--font-tb: 'Archivo-Medium', sans-serif;
 
-	--line: 0.13rem; /* the grid lines */
+	--line: 0.13rem;  /* the grid lines */
 
-	--pad: 1.3rem;   /* inside every box */
+	--text-s: 1.1rem;  /* text, info, footer */
+	--text-m: 1.9rem;  /* pull quotes */
+	--text-l: 2.5rem;  /* section headings */
+
+	--pad: 1.3rem;    /* inside every box */
+	--band: 4rem;     /* empty rows */
+}
+
+@media (width > 768px) {
+	:root {
+		--text-s: 1.3rem;
+		--text-m: 3.8rem;
+		--text-l: 4.5rem;
+		--pad: 2rem;
+		--band: 8rem;
+	}
 }
 
 @font-face {
@@ -54,7 +69,7 @@
 @font-face {
 	font-family: 'Noto Symbols';
 	src: url('../fonts/NotoSansSymbols2-Regular.ttf') format('truetype');
-	font-weight: 600;
+	font-weight: 400;
 	font-display: swap;
 }
 
@@ -98,13 +113,13 @@ article > section {
 body > header {
 	position: sticky;
 	top: 0;
-	z-index: 1;      /* always make nav on top */
+	z-index: 1;                                /* always make nav on top */
 	display: grid;
 	grid-template-columns: 1fr auto;
 	column-gap: var(--line);
-	min-block-size: 4rem;
-	padding-block-end: var(--line); /* lining */
-	margin-block-end: calc(var(--line) * -1);  /* negative */
+	min-block-size: calc(var(--text-s) * 3.5); /* grows with the type */
+	padding-block-end: var(--line);            /* lining */
+	margin-block-end: calc(var(--line) * -1);  /* negative: one line, not two */
 	background-color: var(--ink);
 }
 
@@ -115,7 +130,7 @@ body > header > a {
 	padding-inline: var(--pad);
 	background-color: var(--white);
 	font-family: var(--font-logo);
-	font-size: 1.3rem;
+	font-size: calc(var(--text-s) * 1.5);
 	text-transform: uppercase;
 }
 
@@ -145,13 +160,13 @@ body > header li a {
 	block-size: 100%;
 	background-color: var(--white);
 	font-family: var(--font-tb);
-	font-size: 0.8rem;
+	font-size: calc(var(--text-s) * 0.75);
 	text-transform: uppercase;
-}
 
-body > header li a:hover {
-	background-color: var(--red);
-	color: var(--white);
+	&:hover {
+		background-color: var(--red);
+		color: var(--white);
+	}
 }
 
 /* the essay currently on */
@@ -180,7 +195,6 @@ body > footer {
 
 body > footer p {
 	margin: 0;
-	font-family: var(--font-text);
 }
 
 .footer-logo {
@@ -191,16 +205,15 @@ body > footer p {
 	padding-inline: var(--pad);
 	background-color: var(--white);
 	font-family: var(--font-logo);
-	font-size: 1.8rem;
+	font-size: calc(var(--text-s) * 2);
 	text-transform: uppercase;
 }
 
 .footer-credit {
 	grid-area: credit;
-	padding: 1.1rem var(--pad);
+	padding: var(--pad);
 	background-color: var(--paper);
-	font-size: 1rem;
-	line-height: 1.5;
+	font-size: var(--text-s);
 }
 
 .footer-top {
@@ -212,8 +225,12 @@ body > footer p {
 	background-color: var(--red);
 	color: var(--white);
 	font-family: var(--font-tb);
-	font-size: 1.2rem;
+	font-size: var(--text-s);
 	text-transform: uppercase;
+
+	&:hover {
+		background-color: var(--ink);
+	}
 }
 
 /* =========================================
@@ -235,9 +252,9 @@ body > footer p {
 .info {
 	grid-area: info;
 	margin: 0;
-	padding: 1.5rem var(--pad);
+	padding: var(--pad);
 	background-color: var(--paper);
-	font-size: 1rem;
+	font-size: var(--text-s);
 	line-height: 1.2;
 }
 
@@ -246,16 +263,17 @@ body > footer p {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	min-block-size: 4.3rem;
+	min-block-size: calc(var(--text-s) * 4);  /* grows with the type */
 	padding-inline: var(--pad);
 	background-color: var(--white);
 	font-family: var(--font-tb);
-	font-size: 1rem;
+	font-size: var(--text-s);
 	text-transform: uppercase;
 
 	span {
-		font-size: 1.5rem;
+		font-size: 1.2em;  /* arrow: a bit bigger than the words */
 	}
+
 	&:hover {
 		color: var(--red);
 	}
@@ -271,17 +289,18 @@ article > .title-area {
 article::before {
 	content: "";
 	grid-row: 2;
-	min-block-size: 4rem;
+	min-block-size: var(--band);
 	background-color: var(--paper);
 }
 
+/* the band at the end, before the footer: half */
 article::after {
 	content: "";
-	min-block-size: 4rem;
+	min-block-size: calc(var(--band) * 0.5);
 	background-color: var(--paper);
 }
 
-/* Numbered section heading*/
+/* Numbered section heading */
 
 .section-heading {
 	display: grid;
@@ -296,27 +315,29 @@ article::after {
 .section-heading span {
 	display: flex;
 	align-items: center;
-	padding: 1.3rem var(--pad);
+	padding: var(--pad);
 	background-color: var(--white);
-	font-size: 2.5rem;
+	font-size: var(--text-l);
 	line-height: 1.1;
 }
 
 .section-heading span:first-child {
 	justify-content: center;
-	padding-inline: 0.4rem;
-	font-size: 3rem;
+	padding-inline: calc(var(--pad) * 0.5);
 }
 
 /* general text */
 .body-text {
 	display: flex;
 	flex-direction: column;
-	row-gap: 1.4rem;
-	padding: 1.5rem var(--pad);
+	row-gap: 1.2em;  /* paragraph space follows the text size */
+	padding: var(--pad);
 	background-color: var(--white);
-	font-size: 1.1rem;
-	line-height: 1.5;
+	font-size: var(--text-s);
+}
+
+.body-text p {
+	margin: 0;
 }
 
 .body-text strong {
@@ -328,9 +349,10 @@ article::after {
 	text-decoration: underline;
 }
 
-/* Statement band: white on ink default */
+/* statement: a key line inside the text, bigger and red */
 
 .body-text .statement {
+	margin: 0;
 	color: var(--red);
 	font-family: var(--font-tb);
 	font-size: 1.2em;
@@ -341,11 +363,11 @@ article::after {
 
 .pull-quote {
 	margin: 0;
-	padding: 1.5rem var(--pad);
+	padding: calc(var(--pad) * 1.5);
 	background-color: var(--red);
 	color: var(--white);
 	font-family: var(--font-logo);
-	font-size: 1.9rem;
+	font-size: var(--text-m);
 	line-height: 1.1;
 	text-transform: uppercase;
 }
@@ -365,14 +387,14 @@ article::after {
 	grid-column-end: span 3; /* 3 columns wide */
 }
 
-/* plus symbol*/
+/* plus symbol */
 
 .plus {
-	min-block-size: 7.5rem;
-	background-color: var(--paper);
 	display: grid;
 	justify-items: center;
 	align-items: center;
+	min-block-size: 7.5rem;
+	background-color: var(--paper);
 
 	&::before {
 		content: "";
@@ -383,12 +405,11 @@ article::after {
 	}
 }
 
-/* ---------- Web ---------- */
+/* ---------- Web ----------
+   sizes and spacing already scale through :root,
+   so this is mostly layout */
 
 @media (width > 768px) {
-	:root {
-		--pad: 2rem;
-	}
 
 	.title-area {
 		grid-template-columns: 7fr 5fr;
@@ -399,42 +420,13 @@ article::after {
 	}
 
 	/* sticky nav */
-	body > header {
-		min-block-size: 4.5rem;
-	}
-
-	body > header > a {
-		padding-inline: 2.5rem;
-		font-size: 1.9rem;
-	}
 
 	body > header ol {
 		grid-template-columns: repeat(3, 14rem);
 	}
 
-	body > header li a {
-		font-size: 1rem;
-	}
-
 	body > header li span {
 		display: inline;
-	}
-
-	/* article info */
-
-	.info {
-		padding: 2rem;
-		font-size: 1.3rem;
-	}
-
-	.original {
-		min-block-size: 5.3rem;
-		padding-inline: 2rem;
-		font-size: 1.3rem;
-	}
-
-	.original span {
-		font-size: 1.5rem;
 	}
 
 	/* web: 3 columns as the text rows */
@@ -453,44 +445,12 @@ article::after {
 		grid-column-end: span 2;
 	}
 
-
-	/* text overall */
-
-	article::before {
-		min-block-size: 8rem;
-	}
-
-	article::after {
-		min-block-size: 6rem;
-	}
-
 	.section-heading {
 		grid-template-columns: 1fr 6fr;
 		min-block-size: 11rem;
 	}
 
-	.section-heading span {
-		padding: 1.8rem var(--pad);
-		font-size: 4.5rem;
-	}
-
-	.section-heading span:first-child {
-		font-size: 4rem;
-	}
-
-	.body-text {
-		row-gap: 1.3rem;
-		padding: 2rem;
-		font-size: 1.3rem;
-	}
-
-	.pull-quote {
-		padding: 2.5rem;
-		font-size: 3.8rem;
-		line-height: 1.1;
-	}
-
-	/* footer: [ binding] [ credit ------ ] [ top ] */
+	/* footer: [ binding ] [ credit ------ ] [ top ] */
 
 	body > footer {
 		grid-template-columns: 1fr 2.3fr 0.7fr;
@@ -500,19 +460,10 @@ article::after {
 
 	.footer-logo {
 		min-block-size: auto;
-		font-size: 2.8rem;
 	}
 
 	.footer-credit {
 		display: flex;
 		align-items: center;
-		font-size: 1.3rem;
-	}
-
-	.footer-top {
-		font-size: 1.5rem;
-		&:hover {
-			background-color: var(--ink);
-		}
 	}
 }

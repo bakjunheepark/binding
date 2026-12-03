@@ -78,7 +78,7 @@ main > nav { grid-area: nav; }
 	align-self: center;
 	rotate: -90deg;
 	font-family: var(--font-display);
-	font-size: 1.3rem;
+	font-size: calc(var(--text-s) * 1.5);
 	line-height: 1;
 	text-transform: uppercase;
 }
@@ -86,9 +86,9 @@ main > nav { grid-area: nav; }
 .intro p,
 .colophon p {
 	grid-area: text;
-	padding: 1.5rem var(--pad);
+	padding: var(--pad);
 	font-family: var(--font-text);
-	font-size: 1.1rem;
+	font-size: var(--text-s);
 	line-height: 1.5;
 }
 
@@ -126,8 +126,8 @@ main > nav li:nth-child(2)::after {
 main > nav a {
 	display: flex;
 	flex-direction: column;
-	row-gap: 2rem;
-	padding: 1.5rem;
+	row-gap: calc(var(--pad) * 1.5);
+	padding: var(--pad);
 	background-color: var(--red);
 	color: var(--white);
 }
@@ -140,20 +140,20 @@ main > nav a {
 .grid {
 	display: flex;
 	justify-content: space-between;
-	font-size: 1.3rem;
+	font-size: var(--text-s);
 	line-height: 1;
 }
 
 .grid-body h2 {
-	margin: 0 0 1rem;
+	margin: 0 0 calc(var(--pad) * 0.5);
 	font-family: var(--font-display);
-	font-size: 3rem;
+	font-size: var(--text-l);
 	line-height: 1.1;
 	text-transform: uppercase;
 }
 
 .grid-body p {
-	font-size: 1.1rem;
+	font-size: var(--text-s);
 }
 
 
@@ -205,7 +205,7 @@ main > nav li:nth-child(3) .squares::before {
 /* ---------- Footer: landing extras ---------- */
 
 .footer-credit {
-	padding-inline-end: 4rem;
+	padding-inline-end: 4rem; /* room for the year */
 	text-transform: uppercase;
 }
 
@@ -213,8 +213,8 @@ main > nav li:nth-child(3) .squares::before {
 	align-self: end;
 	justify-self: end;
 	grid-area: credit;
-	padding: 1.1rem;
-	font-size: 1rem;
+	padding: var(--pad);
+	font-size: calc(var(--text-s) * 0.75);
 }
 
 
@@ -231,8 +231,7 @@ main > nav li:nth-child(3) .squares::before {
 @media (width > 768px) {
 
 	h1 {
-		min-block-size: 38rem;
-		padding-inline: 3rem;
+		padding-inline: calc(var(--pad) * 1.5);
 		font-size: clamp(6rem, 16vw, 12.5rem);
 	}
 
@@ -241,18 +240,7 @@ main > nav li:nth-child(3) .squares::before {
 
 	.intro,
 	.colophon {
-		grid-template-columns: 6rem 1fr;;
-	}
-
-	.intro h2,
-	.colophon h2 {
-		font-size: 1.5rem;
-	}
-
-	.intro p,
-	.colophon p {
-		padding: 2rem;
-		font-size: 1.3rem;
+		grid-template-columns: 6rem 1fr;
 	}
 
 	.colophon p + p {
@@ -294,7 +282,7 @@ main > nav li:nth-child(3) .squares::before {
 	/* the red box */
 	main > nav a {
 		min-block-size: 24rem;
-		padding: 1.8rem var(--pad) 2.5rem;
+		padding-block-end: calc(var(--pad) * 1.5);
 	}
 
 	/* the drawing */
@@ -333,24 +321,20 @@ main > nav li:nth-child(3) .squares::before {
 		justify-content: center;
 		align-items: center;
 		padding: 0 var(--pad);
-		font-size: 1rem;
-	}
-
-	.footer-year {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		padding: 0 var(--pad);
-		font-size: 1.5rem;
+		font-size: calc(var(--text-s) * 0.75);
 	}
 
 	/* on web the year is a box of its own */
-
 	.footer-year {
 		grid-area: year;
+		display: flex;
+		justify-content: center;
+		align-items: center;
 		justify-self: stretch;
 		align-self: stretch;
+		padding: 0 var(--pad);
 		background-color: var(--paper);
+		font-size: var(--text-s);
 	}
 
 	.footer-top {
