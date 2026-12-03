@@ -16,14 +16,9 @@
 	background-color: var(--paper);
 }
 
-/* quotations set as statements */
-
-blockquote.statement {
-	margin: 0;
-
-	p {
-		margin: 0;
-	}
+/* smaller number so it fits with padding */
+.section-heading.sub span:first-child {
+	font-size: var(--text-m);
 }
 
 
@@ -36,10 +31,10 @@ blockquote.statement {
 		display: flex;
 		flex-direction: column;
 		margin: 0;
-		padding: 3.8rem calc(var(--pad) * 0.5) 3rem;
+		padding: calc(var(--pad) * 4) var(--pad);
 		background-color: var(--paper);
 		font-family: var(--font-display);
-		font-size: min(28vw, 9rem);
+		font-size: 24vw;
 		line-height: 1;
 		text-transform: uppercase;
 	}
@@ -114,7 +109,6 @@ blockquote.statement {
 .pair span,
 .photo span {
 	flex-grow: 1;
-	flex-basis: 0;
 	aspect-ratio: 1;
 }
 
@@ -143,12 +137,11 @@ blockquote.statement {
 .strategies {
 	display: flex;
 	flex-direction: column;
-	row-gap: 0.2em;
 	margin: 0;
 	padding: var(--pad);
 	background-color: var(--paper);
 	font-family: var(--font-tb);
-	font-size: min(2.8rem, 11vw);
+	font-size: 11vw;
 
 	li span {
 		display: inline-block;
@@ -175,21 +168,18 @@ blockquote.statement {
 .removal {
 	text-decoration-line: line-through;
 	text-decoration-color: var(--red);
-	text-decoration-thickness: 0.1em;
 }
 
 .reversal span {
-	scale: -1 1;
+	transform: scaleX(-1);   /* mirror left to right */
 }
 
 .incompleteness {
-	block-size: 0.9em;
 	color: var(--red);
-	font-size: 0.9em;
 }
 
 .failure {
-	padding-block-end: 1em;
+	padding-block-end: 1em;   /* room for the falling letters (they drop up to 0.9em) */
 
 	span {
 		&:nth-child(3) { translate: 0 0.1em; }
@@ -280,9 +270,8 @@ blockquote.statement {
 	/* ---------- Title ---------- */
 
 	.title-area h1 {
-		justify-content: flex-end;
-		padding: var(--pad) calc(var(--pad) * 1.5) 8.1rem;
-		font-size: clamp(7rem, 13.9vw, 12.5rem);
+		padding: 10rem calc(var(--pad) * 1.5) var(--pad);
+		font-size: clamp(6rem, 11vw, 11rem);
 	}
 
 	.hero-modules {
@@ -291,7 +280,7 @@ blockquote.statement {
 
 		span {
 			aspect-ratio: auto;
-			font-size: min(14rem, 17vw);
+			font-size: min(14rem, 10vw);
 		}
 	}
 
@@ -316,16 +305,7 @@ blockquote.statement {
 
 		span {
 			flex-grow: 0;
-			flex-basis: auto;
 			inline-size: 6.3rem;
-		}
-	}
-
-	.erased {
-		min-block-size: 23.2rem;
-
-		span {
-			inline-size: 18.5rem;
 		}
 	}
 

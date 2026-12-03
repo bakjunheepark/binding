@@ -16,36 +16,36 @@
 .sorts {
 	grid-area: title;
 	display: grid;
-	grid-template-columns: repeat(5, minmax(0, 1fr)); /* let columns shrink */
+	grid-template-columns: repeat(5, 1fr);
 	gap: 0.3rem;
-	margin: 0;
+	padding-inline: 0.3rem; /* overlapping prevent */
 	padding-block: var(--pad);
 	background-color: var(--white);
 	font-family: var(--font-display);
-	font-size: 18.4vw;
-	line-height: 1;
-	text-transform: uppercase;
+	font-size: 18vw;     /* sized to the screen: 5 letters fill the row */
+	line-height: 1;      /* so tiles keep the 7:8 shape */
 
 	/* each letter on a black block */
 	span {
+		min-inline-size: 0;  /* lets the columns shrink below the letter width */
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		aspect-ratio: 7/8;
+		aspect-ratio: 7/9;
 		background-color: var(--ink);
 		color: var(--white);
 	}
 
 	/* "is" and "a" are open sorts: white block */
 	.open {
-		border: var(--line) solid var(--ink);
+		border: calc(0.5*var(--line)) solid var(--ink);
 		background-color: var(--white);
 		color: var(--ink);
 	}
 
 	/* the spaces between words become + signs */
 	.add {
-		background-color: transparent;
+		background-color: var(--white);
 		color: var(--ink);
 		font-family: var(--font-text);
 
@@ -122,7 +122,6 @@
 		grid-area: modules;
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
-		grid-template-rows: repeat(2, 1fr);
 		gap: var(--line);
 
 		span {

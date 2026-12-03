@@ -154,7 +154,7 @@ body > header {
 		display: grid;
 		grid-template-columns: repeat(3, 4rem);
 		column-gap: var(--line);
-		block-size: 100%;
+		block-size: 100%; /* as tall as the header */
 	}
 
 	li a {
@@ -162,10 +162,10 @@ body > header {
 		justify-content: center;
 		align-items: center;
 		column-gap: 0.3em; /* space between "01" and the word */
-		block-size: 100%;
+		block-size: 100%; /* as tall as the li */
 		background-color: var(--white);
 		font-family: var(--font-tb);
-		font-size: calc(var(--text-s) * 0.75);
+		font-size: calc(var(--text-s) * 0.9);
 		text-transform: uppercase;
 
 		&:hover {
@@ -226,6 +226,7 @@ body > footer {
 	padding: var(--pad);
 	background-color: var(--paper);
 	font-size: var(--text-s);
+	color: var(--card-3);
 }
 
 .footer-top {

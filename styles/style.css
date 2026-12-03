@@ -97,7 +97,7 @@ main > nav { grid-area: nav; }
 
 main > nav {
 
-	ol {
+		ol {
 		display: grid;
 		gap: var(--line);
 	}
@@ -113,7 +113,7 @@ main > nav {
 		&:nth-child(1)::after,
 		&:nth-child(2)::after {
 			content: "";
-			min-block-size: 7.5rem;
+			padding-block: var(--band);   /* gives the empty box height */
 			background-color: var(--paper);
 			background-image: url("../images/plus.svg");
 			background-size: 3.5rem;
@@ -121,20 +121,20 @@ main > nav {
 			background-repeat: no-repeat;
 		}
 
-		/* 01: four black squares */
+		/* 01: pseudo four black squares, touching */
 		&:nth-child(1) .squares::before {
-			content: "■■■■";
-			letter-spacing: 0.03em;
-			padding-inline-start: 0.03em;  /* same as letter-spacing */
+			content: "■ ■ ■ ■";
+			letter-spacing: 0;
+			padding-inline-start: 0;
 		}
 
-		/* 03: built → unbuilt */
+		/* 03: pseudo built → unbuilt */
 		&:nth-child(3) .squares::before {
-			content: "■▣□⬚";
+			content: "■ ▣ □ ⬚";
 		}
 	}
 
-	/* the red card */
+	/* red card */
 	a {
 		display: flex;
 		flex-direction: column;
@@ -161,7 +161,6 @@ main > nav {
 		font-family: var(--font-display);
 		font-size: var(--text-l);
 		line-height: 1.1;
-		text-transform: uppercase;
 	}
 
 	p {
@@ -180,17 +179,13 @@ main > nav {
 
 /* ----------grid illustrations ---------- */
 
-/* the squares are emoticon added by pseudo */
 .squares::before {
 	display: block;
-	padding-inline-start: 0.2em;   /* same as letter-spacing, keeps the row centred */
 	font-family: 'Noto Symbols', sans-serif;
 	font-size: min(5rem, 19vw);
-	line-height: 1;
-	letter-spacing: 0.2em;         /* space between the squares */
 	text-align: center;
 	color: var(--ink);
-	translate: 0 0.14em;
+	translate: 0 0.14em; /*default bit upward so need to drag*/
 }
 
 /* the modernist grid (4 squares make 1 square) */
@@ -198,11 +193,12 @@ main > nav {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
 	inline-size: 7.6rem;
+	border: calc(0.5*var(--line)) solid var(--ink);
 	margin-inline: auto; /* centred in the card */
 
 	span {
 		aspect-ratio: 1;
-		border: 0.1rem solid var(--ink);
+		border: calc(0.5*var(--line)) solid var(--ink);
 		background-color: var(--paper);
 
 		&:nth-child(2) { background-color: var(--red); }
@@ -214,7 +210,6 @@ main > nav {
 /* ---------- Footer: landing extras ---------- */
 
 .footer-credit {
-	padding-inline-end: 4rem; /* room for the year */
 	text-transform: uppercase;
 }
 
@@ -223,7 +218,7 @@ main > nav {
 	justify-self: end;
 	grid-area: credit;
 	padding: var(--pad);
-	font-size: calc(var(--text-s) * 0.75);
+	font-size: (var(--text-s));
 }
 
 
@@ -297,21 +292,14 @@ main > nav {
 
 		/* the red box */
 		a {
-			min-block-size: 24rem;
-			padding-block-end: calc(var(--pad) * 1.5);
+			row-gap: calc(var(--band) * 0.5);
 		}
-	}
-
-	/* the drawing */
-	.squares,
-	.quarters {
-		margin-block: auto;
 	}
 
 	.grid-body {
 
 		h2 {
-			font-size: clamp(3rem, 3.5vw, 4rem);
+			font-size: clamp(2rem, 3.5vw, 2.6rem);
 		}
 
 		br {
@@ -323,7 +311,7 @@ main > nav {
 	/* ---------- Footer ---------- */
 
 	body > footer {
-		grid-template-columns: 3fr 7fr 2fr 2.5fr;
+		grid-template-columns: 3fr 7fr 2fr 2fr;
 		grid-template-areas:
 			"logo credit year top";
 		min-block-size: 5rem;     /*  height */
@@ -352,9 +340,9 @@ main > nav {
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		justify-self: stretch;
+		justify-self: stretch; /* mobile rule lets it shrink otherwise (align: end)*/
 		align-self: stretch;
-		padding: 0 var(--pad);
+		padding: var(--pad);
 		background-color: var(--paper);
 		font-size: var(--text-s);
 	}

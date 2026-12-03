@@ -9,14 +9,11 @@
 	grid-area: title;
 	display: flex;
 	flex-direction: column;
-	margin: 0;
-	padding: calc(var(--pad) * 1.5) var(--pad);
+	padding: calc(var(--pad) * 3) var(--pad);
 	background-color: var(--white);
 	font-family: var(--font-display);
-	font-weight: 400;
-	font-size: min(21vw, 9rem);
+	font-size: 21vw;
 	line-height: 1;
-	text-transform: uppercase;
 }
 
 /* paper, red, ink, paper: 1 row on mobile, 2 × 2 on web */
@@ -44,7 +41,7 @@
 	background-color: var(--white);
 }
 
-.diagram {
+.diagram { /* setting square types */
 	padding: var(--pad);
 
 	span {
@@ -63,7 +60,8 @@
 	}
 }
 
-/* tatami */
+/* tatami: 2 mats on mobile, 4 on web */
+
 .tatami {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
@@ -73,6 +71,11 @@
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
 		gap: 0.3rem;
+
+		/* only the first two on mobile */
+		&:nth-child(n + 3) {
+			display: none;
+		}
 	}
 
 	span {
@@ -84,7 +87,7 @@
 .bayer {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
-	gap: 2.5rem 1rem;
+	gap: 1rem;
 
 	/* each set is a split 2 × 2 */
 	div {
@@ -100,20 +103,16 @@
 .bill {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
-	grid-auto-rows: 4.3rem;
+	grid-auto-rows: 4rem; /* every row height */
 	gap: 0.5rem;
 }
 
 
 /* ---------- Footer ---------- */
 
-.footer-credit {
-	color: var(--mute);
-
-	br {
+.footer-credit > br {
 		display: none;
 	}
-}
 
 
 /* =========================================
@@ -177,40 +176,39 @@
 	.figure-row {
 		display: grid;
 		grid-template-columns: 1fr 6fr;
-		background-color: transparent;
+		background-color: transparent; /* lets the lines show  */
 	}
 
-	/* the line above the diagram (not above the side) */
+	/* the line for figure row */
 	.diagram {
 		margin-block-start: var(--line);
 		background-color: var(--white);
 	}
 
 	.tatami {
-		grid-template-columns: repeat(2, 12rem);
-		column-gap: 3.2rem;
+		grid-template-columns: repeat(4, 1fr);   /* the groups share the full width */
+		column-gap: calc(var(--pad) * 2);         /* clearly separates the two mats */
 		padding: var(--pad) calc(var(--pad) * 1.5);
 
 		.two {
-			grid-template-columns: repeat(2, 12rem);
-			gap: 0.6rem 0.8rem;
+			gap: calc(var(--line) * 4);           /* the same gap both ways */
 		}
 	}
 
 	/* bayer 5 grid */
 	.bayer {
-		grid-template-columns: repeat(5, minmax(0, 11.6rem));
+		grid-template-columns: repeat(5, 1fr);
 		column-gap: 1.5rem;
 
 		div {
-			gap: 0.4rem;
+			gap: 0.5rem;
 		}
 	}
 
 	/* bill */
 	.bill {
-		grid-auto-rows: 8.3rem;
-		gap: 0.9rem;
+		grid-auto-rows: 8rem;
+		gap: 1rem;
 		padding: calc(var(--pad) * 1.5);
 	}
 
