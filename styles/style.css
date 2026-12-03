@@ -341,3 +341,23 @@ main > nav li:nth-child(3) .squares::before {
 		justify-content: center;
 	}
 }
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+main > nav a:focus-visible {
+	outline-color: var(--white);
+}
+
+/* ACCESSIBILITY: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+
+	.unbuilt {
+		display: none;
+	}
+
+	.built::after {
+		content: "Unbuilt";
+	}
+}

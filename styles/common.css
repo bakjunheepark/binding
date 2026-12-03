@@ -7,11 +7,13 @@
 	--ink: #111111;
 	--paper: #f4f1ea;
 	--white: #ffffff;
-	--mute: #666666;
 
-	--card-1: #afafaf;
+	/* ACCESSIBILITY: grey text gets dark (high contrast) */
+	--mute: #111111;
+
+	--card-1: #111111;
 	--card-2: #d1d1d1;
-	--card-3: #737373;
+	--card-3: #111111;
 
 	--font-display: 'Anton', sans-serif;
 	--font-text: 'Archivo-Regular', sans-serif;
@@ -35,6 +37,16 @@
 		--text-l: 4.5rem;
 		--pad: 2rem;
 		--band: 8rem;
+	}
+}
+
+/* ACCESSIBILITY: "Increase contrast" off */
+
+@media (prefers-contrast: no-preference) {
+	:root {
+		--mute: #666666;
+		--card-1: #afafaf;
+		--card-3: #737373;
 	}
 }
 
@@ -163,15 +175,22 @@ body > header li a {
 	font-size: calc(var(--text-s) * 0.75);
 	text-transform: uppercase;
 
-	&:hover {
+/* ACCESSIBILITY: keyboard focus looks like hover */
+	&:hover, &:focus-visible {
 		background-color: var(--red);
 		color: var(--white);
 	}
 }
 
 /* the essay currently on */
+
 body > header li a.current {
+	background-color: var(--white);
 	color: var(--red);
+	&:hover, &:focus-visible {
+		background-color: var(--red);
+		color: var(--white);
+	}
 }
 
 /* only the numbers on mobile */
@@ -228,7 +247,8 @@ body > footer p {
 	font-size: var(--text-s);
 	text-transform: uppercase;
 
-	&:hover {
+/* ACCESSIBILITY: keyboard focus looks like hover */
+	&:hover, &:focus-visible {
 		background-color: var(--ink);
 	}
 }
@@ -274,7 +294,8 @@ body > footer p {
 		font-size: 1.2em;  /* arrow: a bit bigger than the words */
 	}
 
-	&:hover {
+/* ACCESSIBILITY: keyboard focus looks like hover */
+	&:hover, &:focus-visible {
 		color: var(--red);
 	}
 }
@@ -466,4 +487,20 @@ article::after {
 		display: flex;
 		align-items: center;
 	}
+}
+
+/* =========================================
+   ACCESSIBILITY: focus-visible
+   a red line inside any link reached with the Tab key
+   ========================================= */
+
+a:focus-visible {
+	outline: calc(var(--line) * 2) solid var(--red);
+	outline-offset: calc(var(--line) * -4);
+}
+
+/* on red boxes, the line turns white */
+
+.footer-top:focus-visible {
+	outline-color: var(--white);
 }
